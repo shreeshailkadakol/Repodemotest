@@ -1,7 +1,7 @@
 name: Weekly Pipeline
 
-# Runs the complete regression suite of the public (SauceDemo) Playwright specs once a week,
-# builds a detailed report with execution trend and emails it. NOTE: schedules only fire from the default branch.
+# Runs the complete regression suite of the public (SauceDemo) Playwright specs plus the Optimizely
+# CMS page creation specs (QA CMS) once a week, builds a detailed report with execution trend and emails it. NOTE: schedules only fire from the default branch.
 on:
   schedule:
     - cron: '0 1 * * 1' # every Monday 01:00 UTC (06:30 IST)
@@ -32,6 +32,10 @@ jobs:
       PIPELINE_NAME: Weekly
       TREND_POINTS: '12'
       MAIL_TO: shreeshail.kadakol@valtech.com
+      # CMS page tests create and publish real content in the QA CMS; trash the pages afterwards
+      CMS_CLEANUP: delete
+      OPTIMIZELY_CMS_USERNAME: ${{ secrets.OPTIMIZELY_CMS_USERNAME }}
+      OPTIMIZELY_CMS_PASSWORD: ${{ secrets.OPTIMIZELY_CMS_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -59,7 +63,7 @@ jobs:
         id: tests
         continue-on-error: true # report + email must still run when tests fail
         run: >
-          npx playwright test tests/specs/saucedemo
+          npx playwright test tests/specs/saucedemo tests/specs/optimizely/cmsPageComponent.spec.ts
           --project=${{ github.event.inputs.project || 'chromium' }}
 
       - name: Generate Allure HTML report

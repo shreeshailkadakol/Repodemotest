@@ -1,16 +1,16 @@
 name: Daily Pipeline
 
-# Runs the Smoke + Sanity subset of the public (SauceDemo) Playwright suite every day,
-# builds an execution report and emails it. NOTE: schedules only fire from the default branch.
+# Runs the Smoke + Sanity subset of the public (SauceDemo) Playwright suite plus the Optimizely
+# CMS page creation tests (@CmsPage, QA CMS) every day, builds an execution report and emails it. NOTE: schedules only fire from the default branch.
 on:
   schedule:
     - cron: '30 3 * * *' # every day 03:30 UTC (09:00 IST)
   workflow_dispatch:
     inputs:
       grep:
-        description: 'Playwright --grep expression (default: smoke + sanity tests)'
+        description: 'Playwright --grep expression (default: smoke + sanity + CMS page tests)'
         required: false
-        default: '@Smoke|@Sanity'
+        default: '@Smoke|@Sanity|@CmsPage'
 
 permissions:
   contents: read
@@ -29,6 +29,10 @@ jobs:
       TEST_ENV: qa
       PIPELINE_NAME: Daily
       MAIL_TO: shreeshail.kadakol@valtech.com
+      # CMS page tests create and publish real content in the QA CMS; trash the pages afterwards
+      CMS_CLEANUP: delete
+      OPTIMIZELY_CMS_USERNAME: ${{ secrets.OPTIMIZELY_CMS_USERNAME }}
+      OPTIMIZELY_CMS_PASSWORD: ${{ secrets.OPTIMIZELY_CMS_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,9 +60,9 @@ jobs:
         id: tests
         continue-on-error: true # report + email must still run when tests fail
         run: >
-          npx playwright test tests/specs/saucedemo
+          npx playwright test tests/specs/saucedemo tests/specs/optimizely/cmsPageComponent.spec.ts
           --project=chromium
-          --grep "${{ github.event.inputs.grep || '@Smoke|@Sanity' }}"
+          --grep "${{ github.event.inputs.grep || '@Smoke|@Sanity|@CmsPage' }}"
 
       - name: Generate Allure HTML report
         if: always()
