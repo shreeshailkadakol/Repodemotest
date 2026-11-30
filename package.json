@@ -13,6 +13,7 @@
     "vrt:cleanup": "npx ts-node helpers/utils/vrt-cleanup.ts",
     "vrt:cleanup:dry": "npx ts-node helpers/utils/vrt-cleanup.ts --dry-run",
     "allure:generate": "allure generate ./reports/allure/allure-results --clean -o ./reports/allure/allure-report",
+    "allure:generate:single": "allure generate ./reports/allure/allure-results --clean --single-file -o ./reports/allure/allure-report",
     "allure:open": "allure open ./reports/allure/allure-report",
     "test:sanity": "npx cross-env TEST_ENV=qa npx playwright test tests/specs/saucedemo/endtoendsauceDemoTesting.spec.ts",
     "test:allure": "npm run test && npm run allure:generate && npm run allure:open",

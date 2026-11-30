@@ -67,7 +67,7 @@ jobs:
       - name: Generate Allure HTML report
         if: always()
         continue-on-error: true
-        run: npx allure generate reports/allure/allure-results --clean -o reports/allure/allure-report
+        run: npx allure generate reports/allure/allure-results --clean --single-file -o reports/allure/allure-report
 
       - name: Build execution summary
         id: summary
