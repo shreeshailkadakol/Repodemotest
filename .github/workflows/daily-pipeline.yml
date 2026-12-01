@@ -33,6 +33,7 @@ jobs:
       CMS_CLEANUP: delete
       OPTIMIZELY_CMS_USERNAME: ${{ secrets.OPTIMIZELY_CMS_USERNAME }}
       OPTIMIZELY_CMS_PASSWORD: ${{ secrets.OPTIMIZELY_CMS_PASSWORD }}
+      CMS_BASE_URL: ${{ vars.CMS_BASE_URL }} # CMS must be reachable from the runner (not localhost)
       SMTP_CONFIGURED: ${{ secrets.SMTP_SERVER != '' && secrets.SMTP_PORT != '' && secrets.SMTP_USERNAME != '' && secrets.SMTP_PASSWORD != '' }}
     steps:
       - name: Checkout

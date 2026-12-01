@@ -1,3 +1,6 @@
+// Optimizely CMS origin. Defaults to the local site; CI sets CMS_BASE_URL to a CMS reachable from the runner.
+const cmsBase = (process.env.CMS_BASE_URL ?? 'https://localhost:5000').replace(/\/$/, '');
+
 export const componentURL = {
   LoginComponent: {
     testData: {
@@ -6,13 +9,13 @@ export const componentURL = {
   },
   OptimizelyLoginComponent: {
     testData: {
-      url: 'https://localhost:5000/optimizely/cms',
+      url: `${cmsBase}/optimizely/cms`,
     },
   },
   CmsPageComponent: {
     testData: {
-      url: 'https://localhost:5000/Optimizely/CMS/dashboard',
-      publishedBase: 'https://localhost:5000/en/',
+      url: `${cmsBase}/Optimizely/CMS/dashboard`,
+      publishedBase: `${cmsBase}/en/`,
     },
   },
   RegisterComponent: {

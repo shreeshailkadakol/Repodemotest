@@ -9,6 +9,8 @@
 **DOM report:** `docs/optimizely/dom-inspection-optimizely-cms-page.md`
 
 > These tests create and publish real content. Run against a QA/sandbox CMS only.
+> The CMS origin defaults to `https://localhost:5000`; set `CMS_BASE_URL` to target another CMS (used by the daily/weekly pipelines, see [CI-PIPELINES.md](../../CI-PIPELINES.md)).
+>
 > Created pages are retained in the CMS by default. Set `CMS_CLEANUP=delete` to move each test's own page to the CMS Trash afterwards.
 
 ## Implemented

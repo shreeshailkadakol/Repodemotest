@@ -7,10 +7,10 @@ Summary/report generator: [scripts/ci/summarize-results.js](../scripts/ci/summar
 
 | Pipeline | Cron (UTC) | Local time | Tests |
 |---|---|---|---|
-| Daily | `30 3 * * *` | 09:00 IST, every day | `tests/specs/saucedemo`, `--grep "@Smoke\|@Sanity"`, chromium |
-| Weekly | `0 1 * * 1` | 06:30 IST, every Monday | all of `tests/specs/saucedemo` (full regression), chromium by default |
+| Daily | `30 3 * * *` | 09:00 IST, every day | `tests/specs/saucedemo` + `tests/specs/optimizely/cmsPageComponent.spec.ts`, `--grep "@Smoke\|@Sanity\|@CmsPage"`, chromium |
+| Weekly | `0 1 * * 1` | 06:30 IST, every Monday | all of `tests/specs/saucedemo` + `cmsPageComponent.spec.ts` (full regression), chromium by default |
 
-Scope note: the Optimizely specs (`tests/specs/optimizely`) target `https://localhost:5000` and need CMS credentials, so they cannot run on GitHub-hosted runners and are excluded. The SauceDemo specs use public sites.
+Scope note: the CMS page spec (`cmsPageComponent.spec.ts`, tag `@CmsPage`, TC-CP01/TC-CP02) creates and publishes real content, so it must run against a QA/sandbox CMS that is **reachable from the GitHub runner**. The CMS origin defaults to `https://localhost:5000` (unreachable from a runner) and is overridden with the `CMS_BASE_URL` repository variable; both workflows set `CMS_CLEANUP=delete` so each run trashes its own `QA-Auto-*` pages. Until `CMS_BASE_URL` and the CMS credentials are set, the `@CmsPage` tests fail in CI. `optimizelyLoginComponent.spec.ts` is not part of the scheduled runs. The SauceDemo specs use public sites.
 
 > GitHub only fires `schedule` triggers from the **default branch** (`main`). Merge these files to `main` for the schedules to start. `workflow_dispatch` works from any branch that contains the files.
 
@@ -28,6 +28,14 @@ Repo → Settings → Secrets and variables → Actions → *New repository secr
 
 The recipient (`shreeshail.kadakol@valtech.com`) is set as `MAIL_TO` in each workflow's `env`.
 Confirm with Valtech IT which SMTP service is approved for automated mail, and whether the account needs SMTP AUTH enabled (Microsoft 365 often disables it by default). Use a dedicated service account with app password, not a personal login.
+
+## Required GitHub variables / CMS secrets
+
+| Name | Type | Meaning |
+|---|---|---|
+| `CMS_BASE_URL` | variable | Origin of the QA CMS reachable from the runner, e.g. `https://cms-qa.example.com` (no trailing path) |
+| `OPTIMIZELY_CMS_USERNAME` | secret | CMS editor account |
+| `OPTIMIZELY_CMS_PASSWORD` | secret | CMS editor password |
 
 ## Email content
 
@@ -56,6 +64,8 @@ History (`reports/history/<pipeline>-history.json`) is persisted between runs wi
 
 ## Behaviour notes
 
+- Allure results are cleared before each run, then a single-file Allure report is generated after the tests (`if: always()`).
+- If the SMTP secrets are missing, the email step is skipped with a warning (both workflows); the report is still uploaded.
 - Tests run with `continue-on-error`, so the report, artifact upload and email always happen; the job is then failed explicitly so the run status stays red.
 - Retries on CI are 1 (from `playwright.config.ts`); a test that passes on retry counts as passed and as "flaky".
 - `dawidd6/action-send-mail` is a third-party action pinned to a major tag; for stricter supply-chain control pin it to a commit SHA.
