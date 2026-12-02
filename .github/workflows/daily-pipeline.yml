@@ -1,6 +1,6 @@
 name: Daily Pipeline
 
-# Runs the Smoke + Sanity subset of the public (SauceDemo) Playwright suite plus the Optimizely
+# Runs the Smoke + Sanity + @CmsPage subset of the Optimizely
 # CMS page creation tests (@CmsPage, QA CMS) every day, builds an execution report and emails it. NOTE: schedules only fire from the default branch.
 on:
   schedule:
@@ -65,7 +65,7 @@ jobs:
         id: tests
         continue-on-error: true # report + email must still run when tests fail
         run: >
-          npx playwright test tests/specs/saucedemo tests/specs/optimizely/cmsPageComponent.spec.ts
+          npx playwright test tests/specs/optimizely/cmsPageComponent.spec.ts
           --project=chromium
           --grep "${{ github.event.inputs.grep || '@Smoke|@Sanity|@CmsPage' }}"
 

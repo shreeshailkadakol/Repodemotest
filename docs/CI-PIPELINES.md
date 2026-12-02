@@ -7,10 +7,10 @@ Summary/report generator: [scripts/ci/summarize-results.js](../scripts/ci/summar
 
 | Pipeline | Cron (UTC) | Local time | Tests |
 |---|---|---|---|
-| Daily | `30 3 * * *` | 09:00 IST, every day | `tests/specs/saucedemo` + `tests/specs/optimizely/cmsPageComponent.spec.ts`, `--grep "@Smoke\|@Sanity\|@CmsPage"`, chromium |
-| Weekly | `0 1 * * 1` | 06:30 IST, every Monday | all of `tests/specs/saucedemo` + `cmsPageComponent.spec.ts` (full regression), chromium by default |
+| Daily | `30 3 * * *` | 09:00 IST, every day | `tests/specs/optimizely/cmsPageComponent.spec.ts`, `--grep "@Smoke\|@Sanity\|@CmsPage"`, chromium |
+| Weekly | `0 1 * * 1` | 06:30 IST, every Monday | `cmsPageComponent.spec.ts` (full regression), chromium by default |
 
-Scope note: the CMS page spec (`cmsPageComponent.spec.ts`, tag `@CmsPage`, TC-CP01/TC-CP02) creates and publishes real content, so it must run against a QA/sandbox CMS that is **reachable from the GitHub runner**. The CMS origin defaults to `https://localhost:5000` (unreachable from a runner) and is overridden with the `CMS_BASE_URL` repository variable; both workflows set `CMS_CLEANUP=delete` so each run trashes its own `QA-Auto-*` pages. Until `CMS_BASE_URL` and the CMS credentials are set, the `@CmsPage` tests fail in CI. `optimizelyLoginComponent.spec.ts` is not part of the scheduled runs. The SauceDemo specs use public sites.
+Scope note: the CMS page spec (`cmsPageComponent.spec.ts`, tag `@CmsPage`, TC-CP01/TC-CP02) creates and publishes real content, so it must run against a QA/sandbox CMS that is **reachable from the GitHub runner**. The CMS origin defaults to `https://localhost:5000` (unreachable from a runner) and is overridden with the `CMS_BASE_URL` repository variable; both workflows set `CMS_CLEANUP=delete` so each run trashes its own `QA-Auto-*` pages. Until `CMS_BASE_URL` and the CMS credentials are set, the `@CmsPage` tests fail in CI. `optimizelyLoginComponent.spec.ts` is not part of the scheduled runs.
 
 > GitHub only fires `schedule` triggers from the **default branch** (`main`). Merge these files to `main` for the schedules to start. `workflow_dispatch` works from any branch that contains the files.
 

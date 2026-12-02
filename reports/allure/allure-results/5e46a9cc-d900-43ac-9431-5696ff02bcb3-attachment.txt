@@ -1,2 +1,0 @@
-✅ SmartLocator: Found "Header check out link" using css-selector (attempt 1/2)
-✅ SmartLocator: Found "Grey Jacket cart row" using css-selector (attempt 1/2)

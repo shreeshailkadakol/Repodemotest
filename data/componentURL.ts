@@ -2,11 +2,6 @@
 const cmsBase = (process.env.CMS_BASE_URL ?? 'https://localhost:5000').replace(/\/$/, '');
 
 export const componentURL = {
-  LoginComponent: {
-    testData: {
-      url: 'https://www.saucedemo.com/',
-    },
-  },
   OptimizelyLoginComponent: {
     testData: {
       url: `${cmsBase}/optimizely/cms`,
@@ -16,26 +11,6 @@ export const componentURL = {
     testData: {
       url: `${cmsBase}/Optimizely/CMS/dashboard`,
       publishedBase: `${cmsBase}/en/`,
-    },
-  },
-  RegisterComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/account/register',
-    },
-  },
-  AddToCartComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/collections/all',
-    },
-  },
-  CartCheckoutComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/collections/all',
-    },
-  },
-  PaymentComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/collections/all',
     },
   },
   LinkDisclaimerComponent: {
