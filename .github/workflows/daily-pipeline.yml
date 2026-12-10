@@ -114,6 +114,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: node scripts/ci/summarize-results.js
 
+        
       - name: Send email report
         if: always()
         uses: dawidd6/action-send-mail@v6
