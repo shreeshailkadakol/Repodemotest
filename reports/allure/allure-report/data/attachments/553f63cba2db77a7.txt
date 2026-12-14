@@ -1,0 +1,9 @@
+✅ SmartLocator: Found "Optimizely login username field" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely login password field" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely login submit button" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely CMS navigation" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "CMS toolbar Create (+) button" using semantic-title (attempt 1/2)
+✅ SmartLocator: Found "CMS toolbar Create (+) button" using semantic-title (attempt 1/2)
+RES title QA-Auto-1797245686015.png
+RES headers QA-Auto-1797245686015.png|axiom-typography--subhead title
+RES frames https://localhost:5000/optimizely/cms#context=epi.cms.contentdata:///21325 ; about:blank

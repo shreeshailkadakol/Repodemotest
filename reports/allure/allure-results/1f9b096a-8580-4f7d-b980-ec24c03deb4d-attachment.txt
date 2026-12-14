@@ -1,0 +1,8 @@
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "image "QA-Auto-1797246023163.png" in the picker results". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "image "QA-Auto-1797246023163.png" in the picker results". Consider updating tests.

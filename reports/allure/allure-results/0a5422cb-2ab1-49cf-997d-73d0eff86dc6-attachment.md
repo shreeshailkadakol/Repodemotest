@@ -1,0 +1,301 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - img "logo" [ref=e9] [cursor=pointer]
+        - generic [ref=e10]: Optimizely
+      - button "CMS" [disabled] [ref=e13]:
+        - generic [ref=e15]: CMS
+      - generic [ref=e16]:
+        - button "Search" [ref=e19] [cursor=pointer]:
+          - img [ref=e20]
+        - button "Notifications" [ref=e24] [cursor=pointer]:
+          - img [ref=e26]
+        - generic "Help" [ref=e28]:
+          - button [ref=e29] [cursor=pointer]:
+            - img [ref=e34]
+        - generic "shreeshailkadakol" [ref=e36]:
+          - button [ref=e37] [cursor=pointer]:
+            - img [ref=e42]
+  - generic [ref=e50]:
+    - link "Dashboard" [ref=e52] [cursor=pointer]:
+      - /url: /Optimizely/CMS/dashboard
+      - img [ref=e54]
+      - generic [ref=e56]: Dashboard
+    - link "Edit" [ref=e58] [cursor=pointer]:
+      - /url: /Optimizely/CMS/
+      - img [ref=e60]
+      - generic [ref=e62]: Edit
+    - link "Reports" [ref=e64] [cursor=pointer]:
+      - /url: /Optimizely/CMS/reports
+      - img [ref=e66]
+      - generic [ref=e68]: Reports
+    - link "Settings" [ref=e70] [cursor=pointer]:
+      - /url: /Optimizely/Settings/default
+      - img [ref=e72]
+      - generic [ref=e74]: Settings
+  - generic [ref=e78]:
+    - generic:
+      - generic:      +                                                                 
+    - generic [ref=e79]:
+      - toolbar [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - button "Toggle navigation pane" [ref=e84] [cursor=pointer]:
+              - generic [ref=e85]: 
+            - button [ref=e86] [cursor=pointer]
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - button "+" [ref=e90] [cursor=pointer]:
+                - generic [ref=e91]: +
+                - text:   
+              - button [ref=e92] [cursor=pointer]
+            - generic [ref=e95]:
+              - generic [ref=e96]:
+                - generic [ref=e97]: For All Applications
+                - generic [ref=e98]:
+                  - img [ref=e99]
+                  - generic "QA-Auto-1797245936245-banner" [ref=e101]
+              - generic [ref=e103] [cursor=pointer]:
+                - img [ref=e104]
+                - img [ref=e108]
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - 'button "Language : English (Master)" [ref=e114] [cursor=pointer]':
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - text: Language
+                  - generic [ref=e119]: ":"
+                - generic [ref=e120]: English (Master)
+              - img [ref=e122]
+            - 'button "View as Audience : Everyone" [ref=e126] [cursor=pointer]':
+              - generic [ref=e129]:
+                - generic [ref=e130]:
+                  - text: View as Audience
+                  - generic [ref=e131]: ":"
+                - generic [ref=e132]: Everyone
+              - img [ref=e134]
+            - button "Show Comments" [ref=e136] [cursor=pointer]:
+              - generic [ref=e137]: 
+            - button [ref=e138] [cursor=pointer]
+            - generic [ref=e139]:
+              - button "Compare different versions" [ref=e140] [cursor=pointer]
+              - button [ref=e142] [cursor=pointer]
+              - text:  
+            - text: 
+            - generic [ref=e144]:
+              - button "Options" [ref=e146] [cursor=pointer]:
+                - generic [ref=e147]: Options
+                - generic [ref=e148]: 
+                - text:     
+              - button [ref=e149] [cursor=pointer]
+            - generic [ref=e150]:
+              - generic [ref=e151]:
+                - button " " [ref=e153] [cursor=pointer]:
+                  - generic [ref=e154]: 
+                  - generic [ref=e155]: 
+                - button [ref=e156] [cursor=pointer]
+              - text:  
+          - generic [ref=e157]:
+            - button "Toggle assets pane" [ref=e158] [cursor=pointer]:
+              - generic [ref=e159]: 
+            - button [ref=e160] [cursor=pointer]
+      - generic [ref=e163]:
+        - generic [ref=e165]:
+          - generic [ref=e168]:
+            - generic [ref=e169]:
+              - button "Back" [ref=e170] [cursor=pointer]:
+                - generic [ref=e171]: 
+                - generic [ref=e172]: Back
+              - button [ref=e173] [cursor=pointer]
+              - paragraph [ref=e174]:
+                - generic [ref=e175]: This item is not used anywhere.
+            - generic [ref=e176]:
+              - button "" [ref=e177] [cursor=pointer]:
+                - generic [ref=e178]: 
+              - button [ref=e179] [cursor=pointer]
+          - text:  +
+          - generic [ref=e184]:
+            - complementary [ref=e185]:
+              - generic [ref=e186]:
+                - generic [ref=e187]:
+                  - generic [ref=e188]:
+                    - generic:
+                      - img
+                    - textbox "Filter by name" [ref=e189]
+                  - 'button "Group : All" [ref=e191] [cursor=pointer]':
+                    - generic [ref=e192]:
+                      - generic [ref=e194]:
+                        - generic [ref=e195]:
+                          - text: Group
+                          - generic [ref=e196]: ":"
+                        - generic [ref=e197]: All
+                      - img [ref=e198]
+                - generic [ref=e201]:
+                  - generic [ref=e202]:
+                    - heading "Content" [level=5] [ref=e204]
+                    - list [ref=e205]:
+                      - listitem [ref=e206]:
+                        - generic [ref=e207]:
+                          - generic [ref=e208]: Category
+                          - img [ref=e212] [cursor=pointer]
+                        - generic [ref=e216]:
+                          - generic [ref=e218]: Add one or more categories
+                          - generic [ref=e219] [cursor=pointer]: 
+                      - listitem [ref=e220]:
+                        - generic [ref=e221]:
+                          - generic [ref=e222]: Heading
+                          - generic [ref=e223]: "*"
+                        - textbox [ref=e227]: QA Teaser Heading MXN5TROV
+                      - listitem [ref=e228]:
+                        - generic [ref=e229]:
+                          - generic [ref=e230]: Text
+                          - generic [ref=e231]: "*"
+                        - textbox [ref=e234]: QA teaser text MXN5TROV
+                      - listitem [ref=e235]:
+                        - generic [ref=e236]:
+                          - generic [ref=e237]: Image
+                          - generic [ref=e238]: "*"
+                        - generic "QA-Auto-1797245936240.png" [ref=e243]:
+                          - text: 
+                          - link "QA-Auto-1797245936240.png" [ref=e244] [cursor=pointer]:
+                            - /url: "#"
+                            - figure "QA-Auto-1797245936240.png" [ref=e245]:
+                              - img [ref=e246]
+                              - generic [ref=e247]: QA-Auto-1797245936240.png
+                            - text: 
+                          - link "" [ref=e248] [cursor=pointer]:
+                            - /url: "#"
+                      - listitem [ref=e249]:
+                        - generic [ref=e251]: Link
+                        - generic [ref=e254]:
+                          - generic [ref=e258]: Only Page types.
+                          - generic [ref=e263]:
+                            - generic [ref=e265]:
+                              - text: 
+                              - generic [ref=e266]: Drop content here or
+                              - generic [ref=e267]:
+                                - button "Select Page" [ref=e268] [cursor=pointer]:
+                                  - generic [ref=e269]: Select Page
+                                - button [ref=e270] [cursor=pointer]
+                            - text: 
+                  - generic [ref=e271]:
+                    - heading "Settings" [level=5] [ref=e273]
+                    - list [ref=e274]:
+                      - listitem [ref=e275]:
+                        - generic [ref=e276]:
+                          - generic [ref=e277]: Content type
+                          - img [ref=e281] [cursor=pointer]
+                        - link "Teaser" [ref=e285] [cursor=pointer]:
+                          - /url: /Optimizely/Settings/default#/ContentTypes/edit-content-type/11
+                      - listitem [ref=e286]:
+                        - generic [ref=e288]: Content ID
+                        - generic [ref=e290]: 88e1887b-a053-495a-bab0-1ea646310585
+                      - listitem [ref=e291]:
+                        - generic [ref=e292]:
+                          - generic [ref=e293]: Published
+                          - img [ref=e297] [cursor=pointer]
+                        - generic [ref=e301]:
+                          - text:  
+                          - generic [ref=e303]: Today, 4:29 PM
+                          - link "Change" [ref=e304] [cursor=pointer]:
+                            - /url: "#"
+                      - listitem [ref=e305]:
+                        - generic [ref=e306]:
+                          - generic [ref=e307]: Created
+                          - generic [ref=e308]: "*"
+                          - img [ref=e312] [cursor=pointer]
+                        - generic [ref=e316]:
+                          - text:  
+                          - generic [ref=e318]: Today, 4:29 PM
+                          - link "Change" [ref=e319] [cursor=pointer]:
+                            - /url: "#"
+                      - listitem [ref=e320]:
+                        - generic [ref=e321]:
+                          - generic [ref=e322]: Modified
+                          - img [ref=e323]
+                          - img [ref=e328] [cursor=pointer]
+                        - generic [ref=e334]: Today, 4:29 PM
+                      - listitem [ref=e335]:
+                        - generic [ref=e336]:
+                          - checkbox [ref=e339]
+                          - generic [ref=e340]:
+                            - generic [ref=e341]: Update modified date
+                            - img [ref=e345] [cursor=pointer]
+            - iframe [ref=e354]:
+              - generic [ref=f5e3]:
+                - paragraph [ref=f5e4]: The block 'QA-Auto-1797245936245-banner' when displayed as Full
+                - generic [ref=f5e6]:
+                  - img [ref=f5e8]
+                  - generic [ref=f5e9]:
+                    - heading "QA Teaser Heading MXN5TROV" [level=2] [ref=f5e10]
+                    - paragraph [ref=f5e11]: QA teaser text MXN5TROV
+                - paragraph [ref=f5e12]: The block 'QA-Auto-1797245936245-banner' when displayed as Wide
+                - generic [ref=f5e14]:
+                  - img [ref=f5e16]
+                  - generic [ref=f5e17]:
+                    - heading "QA Teaser Heading MXN5TROV" [level=2] [ref=f5e18]
+                    - paragraph [ref=f5e19]: QA teaser text MXN5TROV
+                - paragraph [ref=f5e20]: The block 'QA-Auto-1797245936245-banner' when displayed as Half
+                - generic [ref=f5e22]:
+                  - img [ref=f5e24]
+                  - heading "QA Teaser Heading MXN5TROV" [level=2] [ref=f5e25]
+                  - paragraph [ref=f5e26]: QA teaser text MXN5TROV
+                - paragraph [ref=f5e27]: The block 'QA-Auto-1797245936245-banner' when displayed as Narrow
+                - generic [ref=f5e29]:
+                  - img [ref=f5e31]
+                  - heading "QA Teaser Heading MXN5TROV" [level=2] [ref=f5e32]
+                  - paragraph [ref=f5e33]: QA teaser text MXN5TROV
+        - text:  *   *   *   *   
+    - generic:
+      - generic:      +                  +  +                     
+  - text:                               
+  - alert [ref=e370]
+  - dialog "Select Page" [ref=e372]:
+    - generic "Select Page" [ref=e373]:
+      - text: Select Page
+      - button "" [ref=e374] [cursor=pointer]
+    - generic [ref=e375]:
+      - generic [ref=e376]: Select where you want the page to be created.
+      - generic [ref=e378]:
+        - text:  
+        - tree [ref=e379]:
+          - text:  
+          - treeitem "Root" [expanded] [active] [ref=e380] [cursor=pointer]
+          - text:  
+          - group [ref=e381]:
+            - text:  
+            - treeitem "Start" [expanded] [ref=e382] [cursor=pointer]
+            - text:  
+            - group [ref=e383]:
+              - text: 
+              - treeitem "Alloy Plan" [ref=e384] [cursor=pointer]
+              - text:    
+              - treeitem "Alloy Track" [ref=e385] [cursor=pointer]
+              - text:   
+              - treeitem "Alloy Meet" [ref=e386] [cursor=pointer]
+              - text:    
+              - treeitem "About us" [ref=e387] [cursor=pointer]
+              - text:    
+              - treeitem "How to buy" [ref=e388] [cursor=pointer]
+              - text:   
+              - treeitem "Search" [ref=e389] [cursor=pointer]
+              - text:   
+              - treeitem "New Page" [ref=e390] [cursor=pointer]
+              - text:   
+              - treeitem "New Page" [ref=e391] [cursor=pointer]
+              - text:   
+              - treeitem "QA-Auto-1796886824642" [ref=e392] [cursor=pointer]
+              - text:   
+              - treeitem "QA-Auto-1796886826345" [ref=e393] [cursor=pointer]
+              - text:  
+      - toolbar [ref=e395]:
+        - button "Cancel" [ref=e396] [cursor=pointer]:
+          - generic [ref=e397]: Cancel
+        - button [ref=e398] [cursor=pointer]
+        - button "Select" [disabled] [ref=e399]:
+          - generic [ref=e400]: Select
+```

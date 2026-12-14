@@ -1,0 +1,11 @@
+✅ SmartLocator: Found "Optimizely login username field" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely login password field" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely login submit button" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely CMS navigation" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "CMS toolbar Create (+) button" using semantic-title (attempt 1/2)
+✅ SmartLocator: Found "CMS toolbar Create (+) button" using semantic-title (attempt 1/2)
+HTML <div class="dijit dijitToolbar epi-componentToolbar dijitBorderContainerNoGutter-child dijitBorderContainerNoGutter-dijitToolbar dijitBorderContainerNoGutterPane dijitAlignBottom" role="toolbar" tabindex="0" data-dojo-attach-point="containerNode" id="dijit_Toolbar_5" widgetid="dijit_Toolbar_5" style="left: 0px; top: 939px; position: absolute; width: 400px;"><span class="dijit dijitReset dijitInline epi-componentToolbarButton epi-mediumButton dijitButton" role="presentation" widgetid="uniqName_43_74"><span class="dijitReset dijitInline dijitButtonNode" data-dojo-attach-event="ondijitclick:_onClick" role="presentation"><span class="dijitReset dijitStretch dijitButtonContents" data-dojo-attach-point="titleNode,focusNode" role="button" aria-labelledby="uniqName_43_74_label" tabindex="-1" id="uniqName_43_74" title="Upload files" aria-disabled="false" style="user-select: none;"><span class="dijitReset dijitInline dijitIcon epi-iconPlus" data-dojo-attach-point="iconNode"></span><span class="dijitReset dijitToggleButtonIconChar">●</span><span class="dijitReset dijitInline dijitButtonText dijitDisplayNone" id="uniqName_43_74_label" data-dojo-attach-point="containerNode">Upload files</span><
+RESULT self none
+RESULT button none
+RESULT text none
+INPUTS 1

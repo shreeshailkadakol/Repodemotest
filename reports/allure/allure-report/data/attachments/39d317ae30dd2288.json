@@ -1,0 +1,32 @@
+{
+  "pageName": "QA-Auto-1797249948917",
+  "component": {
+    "type": "Teaser",
+    "target": "Large content area",
+    "name": "QA-Auto-1797249948917-teaser-text",
+    "fields": [
+      {
+        "label": "Heading",
+        "propertyName": "heading",
+        "kind": "text",
+        "value": "QA Teaser Heading MXN87RW5",
+        "required": true
+      },
+      {
+        "label": "Text",
+        "propertyName": "text",
+        "kind": "textarea",
+        "value": "QA teaser text MXN87RW5",
+        "required": true
+      },
+      {
+        "label": "Image",
+        "kind": "image",
+        "value": "logotype.png",
+        "required": true
+      }
+    ],
+    "frontendSelector": "div.block.teaserblock"
+  },
+  "omitted": "Text"
+}

@@ -1,0 +1,26 @@
+{
+  "pageType": "Standard Page",
+  "name": "QA-Auto-1797249787939",
+  "fields": [
+    {
+      "label": "Main body",
+      "kind": "richtext",
+      "value": "QA page body MXN84BOJ"
+    }
+  ],
+  "components": [
+    {
+      "type": "Editorial",
+      "target": "Large content area",
+      "name": "QA-Auto-1797249787939-editorial",
+      "fields": [
+        {
+          "label": "Main body",
+          "kind": "richtext",
+          "value": "QA editorial body MXN84BOJ"
+        }
+      ],
+      "frontendSelector": "div.block.editorialblock"
+    }
+  ]
+}

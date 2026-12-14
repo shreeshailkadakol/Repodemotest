@@ -1,0 +1,24 @@
+{
+  "pageName": "QA-Auto-1797249491847",
+  "component": {
+    "type": "Button",
+    "target": "Large content area",
+    "name": "QA-Auto-1797249491847-button-link",
+    "fields": [
+      {
+        "label": "ButtonText",
+        "propertyName": "buttonText",
+        "kind": "text",
+        "value": "QA Button MXN7XZ7R",
+        "required": true
+      },
+      {
+        "label": "ButtonLink",
+        "kind": "link",
+        "value": "https://example.com/qa-auto-btn-MXN7XZ7R",
+        "required": true
+      }
+    ]
+  },
+  "omitted": "ButtonLink"
+}

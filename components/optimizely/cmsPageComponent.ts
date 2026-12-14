@@ -3,7 +3,7 @@ import { BasePage } from '../../helpers/utils/basePage';
 import { SmartLocatorOptions } from '../../helpers/ai/smartLocator';
 import { componentURL } from '../../data/componentURL';
 
-export type CmsFieldKind = 'text' | 'textarea' | 'richtext' | 'image';
+export type CmsFieldKind = 'text' | 'textarea' | 'richtext' | 'image' | 'link';
 
 export interface CmsFieldValue {
   /** Field label as shown in the editor (used as a fallback locator). */
@@ -14,6 +14,8 @@ export interface CmsFieldValue {
   value: string;
   /** Set false for fields the page template does not render itself (e.g. Teaser text); they are only verified in the CMS. */
   rendersOnFrontend?: boolean;
+  /** Property is mandatory in the CMS: the data-driven required-field tests omit it and expect validation to block. */
+  required?: boolean;
 }
 
 export interface CmsComponentSpec {
@@ -24,6 +26,8 @@ export interface CmsComponentSpec {
   /** Name given to the created shared block. */
   name: string;
   fields: CmsFieldValue[];
+  /** Optional CSS selector the block must render with on the published page, e.g. 'div.block.editorialblock'. */
+  frontendSelector?: string;
 }
 
 export interface CmsPageSpec {
@@ -62,7 +66,7 @@ export class CmsPageComponent extends BasePage {
   }
 
   /** Only pages named like automation output may be deleted by this component. */
-  private static readonly DELETABLE_PREFIX = /^QA-Auto/;
+  protected static readonly DELETABLE_PREFIX = /^QA-Auto/;
 
   static get urls(): { dashboard: string; publishedBase: string } {
     const data = componentURL.CmsPageComponent.testData;
@@ -83,7 +87,7 @@ export class CmsPageComponent extends BasePage {
   // ---------- Waiting helper (findSmart does not wait) ----------
 
   /** Poll until the smart locator resolves to a visible element, then return it. */
-  private async waitSmart(options: SmartLocatorOptions, timeout = 30000): Promise<Locator> {
+  protected async waitSmart(options: SmartLocatorOptions, timeout = 30000): Promise<Locator> {
     await expect
       .poll(async () => this.isVisibleSmart({ ...options, timeout: 500 }), {
         timeout,
@@ -95,13 +99,13 @@ export class CmsPageComponent extends BasePage {
 
   // ---------- Locators ----------
 
-  private createContentButton = (): SmartLocatorOptions => ({
+  protected createContentButton = (): SmartLocatorOptions => ({
     title: 'Create content',
     css: 'span[role="button"][title="Create content"]',
     description: 'CMS toolbar Create (+) button',
   });
 
-  private menuItem = (text: string): SmartLocatorOptions => ({
+  protected menuItem = (text: string): SmartLocatorOptions => ({
     css: `.dijitMenuItem:has-text("${text}")`,
     role: { role: 'menuitem', name: text },
     text,
@@ -115,19 +119,23 @@ export class CmsPageComponent extends BasePage {
     description: 'Create dialog name input',
   });
 
+  protected static escapeRe(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
   /** Exact-title regex: tree rows carry titles like "..., (Type: Standard Page)", so a substring title match hits hidden rows. */
-  private static exactTitle(value: string): RegExp {
+  protected static exactTitle(value: string): RegExp {
     return new RegExp(`^${value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
   }
 
-  private typeTile = (type: string): SmartLocatorOptions => ({
+  protected typeTile = (type: string): SmartLocatorOptions => ({
     title: CmsPageComponent.exactTitle(type),
     css: `[title="${type}"]`,
     xpath: `//*[@title="${type}"]`,
     description: `type tile "${type}"`,
   });
 
-  private publishButton = (): SmartLocatorOptions => ({
+  protected publishButton = (): SmartLocatorOptions => ({
     css: 'button.oui-button--highlight:has-text("Publish")',
     role: { role: 'button', name: /^Publish/ },
     text: 'Publish',
@@ -141,14 +149,31 @@ export class CmsPageComponent extends BasePage {
     await this.page.waitForLoadState('domcontentloaded');
   }
 
-  /** The dashboard has no Create (+) button; go to the Edit view. */
-  async openEditView(): Promise<void> {
+  /** Context URL of the Start page, captured on the first Edit view of the session (a fresh login lands on Start). */
+  private static startContextUrl?: string;
+
+  /**
+   * The dashboard has no Create (+) button; go to the Edit view.
+   * reset: return to the Start page context. The CMS otherwise restores the last-used content, so a new page
+   * would be created as a child of the previous one (nested URL) and Create (+) would offer block/media items
+   * inside a block or asset context.
+   */
+  async openEditView(opts: { reset?: boolean } = {}): Promise<void> {
     const createVisible = await this.isVisibleSmart({ ...this.createContentButton(), timeout: 1000 });
-    if (!createVisible) {
-      await this.navigateTo(componentURL.OptimizelyLoginComponent.testData.url);
+    if (!createVisible || opts.reset) {
+      // Leave the SPA first: same-document hash navigation would keep the current content context.
+      if (opts.reset) await this.navigateTo(CmsPageComponent.urls.dashboard);
+      const target =
+        opts.reset && CmsPageComponent.startContextUrl
+          ? CmsPageComponent.startContextUrl
+          : componentURL.OptimizelyLoginComponent.testData.url;
+      await this.navigateTo(target);
       await this.page.waitForLoadState('domcontentloaded');
     }
     await this.waitSmart(this.createContentButton());
+    if (!CmsPageComponent.startContextUrl && /#context=epi\.cms\.contentdata:\/\/\/\d+/.test(this.page.url())) {
+      CmsPageComponent.startContextUrl = this.page.url();
+    }
   }
 
   // ---------- Create page ----------
@@ -162,7 +187,10 @@ export class CmsPageComponent extends BasePage {
   async createPage(name: string, pageType: string): Promise<void> {
     await this.openCreatePageDialog();
     await (await this.findSmart(this.nameInput())).fill(name);
-    await (await this.waitSmart(this.typeTile(pageType))).click();
+    // Scoped to the dialog portal: a previously opened page behind it also has a "Standard Page" titled link.
+    const tile = this.page.locator('[data-floating-ui-portal]').getByText(pageType, { exact: true }).first();
+    await expect(tile, `page type tile "${pageType}"`).toBeVisible({ timeout: 30000 });
+    await tile.click();
     await this.clickSmart({
       css: 'button.oui-button--highlight:has-text("Create")',
       role: { role: 'button', name: /^Create$/ },
@@ -177,7 +205,7 @@ export class CmsPageComponent extends BasePage {
   // ---------- Fields ----------
 
   /** Visible TinyMCE frame only: the page editor's frame stays in the DOM behind the block view. */
-  private readonly richTextFrame = 'iframe[title="Rich Text Area"]:visible';
+  protected readonly richTextFrame = 'iframe[title="Rich Text Area"]:visible';
 
   private fieldLocator(field: CmsFieldValue): SmartLocatorOptions {
     const tag = field.kind === 'textarea' ? 'textarea' : 'input';
@@ -194,7 +222,7 @@ export class CmsPageComponent extends BasePage {
    * behind the block view, so only the visible one is used) -> dialog[role=dialog] with a Search textbox,
    * result rows by file name, and OK.
    */
-  private async pickImage(fileName: string): Promise<void> {
+  protected async pickImage(fileName: string): Promise<void> {
     await (
       await this.waitSmart({
         css: 'span[role="button"]:has-text("Select Image"):visible',
@@ -208,7 +236,7 @@ export class CmsPageComponent extends BasePage {
     await search.fill(fileName);
     await (
       await this.waitSmart({
-        css: `div[role="dialog"] :text("${fileName}")`,
+        css: `div[role="dialog"] div.dgrid-row:visible:has(.dojoxEllipsis[title^="${fileName}"]), div[role="dialog"] :text("${fileName}"):visible`,
         text: fileName,
         description: `image "${fileName}" in the picker results`,
       })
@@ -228,6 +256,29 @@ export class CmsPageComponent extends BasePage {
       .toBe(0);
   }
 
+  /**
+   * Url property (live DOM): the field shows an "Add Link" Dojo button -> "Create Link" dialog with radios
+   * Page / Media / E-mail / External link; External link has a text input below its radio; OK confirms.
+   */
+  protected async setLinkField(field: CmsFieldValue): Promise<void> {
+    const add = await this.waitSmart({
+      xpath: `//*[normalize-space(text())="${field.label}"]/following::span[@role="button"][.//span[normalize-space()="Add Link"]][1]`,
+      css: 'span[role="button"]:has-text("Add Link"):visible',
+      description: `"Add Link" button of "${field.label}"`,
+    });
+    await add.click();
+    const dialog = this.page.locator('div[role="dialog"]:visible', { hasText: 'Create Link' });
+    await expect(dialog, 'Create Link dialog').toBeVisible({ timeout: 15000 });
+    await dialog.getByText('External link', { exact: true }).click();
+    // Selecting the radio focuses its text input (the DOM has several hidden text inputs, so target the focused one).
+    const url = dialog.locator('input[type="text"]:focus');
+    await expect(url, 'External link input should be focused').toBeVisible({ timeout: 10000 });
+    await url.fill(field.value);
+    await url.press('Tab');
+    await dialog.locator('span[role="button"]:has-text("OK")').click();
+    await expect(this.page.locator('div[role="dialog"]:visible')).toHaveCount(0, { timeout: 15000 });
+  }
+
   async setField(field: CmsFieldValue): Promise<void> {
     if (field.kind === 'image') {
       await this.pickImage(field.value);
@@ -239,6 +290,10 @@ export class CmsPageComponent extends BasePage {
       await expect(body).toBeVisible({ timeout: 30000 });
       await body.click();
       await body.fill(field.value);
+      return;
+    }
+    if (field.kind === 'link') {
+      await this.setLinkField(field);
       return;
     }
     const el = await this.waitSmart(this.fieldLocator(field));
@@ -255,13 +310,21 @@ export class CmsPageComponent extends BasePage {
       await expect(body).toContainText(field.value);
       return;
     }
+    if (field.kind === 'link') {
+      // The Url editor shows the chosen link as an item (not an input); match on containment.
+      await expect(
+        this.page.getByText(field.value).first(),
+        `link "${field.label}" should show ${field.value} after OK`
+      ).toBeVisible({ timeout: 15000 });
+      return;
+    }
     await expect(await this.findSmart(this.fieldLocator(field))).toHaveValue(field.value);
   }
 
   // ---------- Components (blocks) ----------
 
   /** Opens the "Select Content" menu of the content area with the given label. */
-  private selectContentButton(target: string): SmartLocatorOptions {
+  protected selectContentButton(target: string): SmartLocatorOptions {
     return {
       xpath: `//*[normalize-space(text())="${target}"]/following::span[@role="button"][contains(.,"Select Content")][1]`,
       css: 'span[role="button"]:has-text("Select Content")',
@@ -272,7 +335,17 @@ export class CmsPageComponent extends BasePage {
   async addComponent(spec: CmsComponentSpec): Promise<void> {
     await (await this.waitSmart(this.selectContentButton(spec.target))).click();
     await (await this.waitSmart(this.menuItem('Create a new Block'))).click();
+    await this.fillSharedBlockForm(spec);
+  }
 
+  /**
+   * The full-page "Create Shared Block" view: name + block-type card + properties + Create.
+   * Shared by the content-area flow (addComponent) and the toolbar flow (CmsSharedBlockComponent).
+   */
+  protected async fillSharedBlockForm(
+    spec: CmsComponentSpec,
+    opts: { omit?: string[]; submit?: boolean } = {}
+  ): Promise<void> {
     // "Create Shared Block" view: name + block-type cards
     const blockName = await this.waitSmart({
       xpath: '(//*[normalize-space(text())="Name"])[last()]/following::input[1]',
@@ -290,18 +363,34 @@ export class CmsPageComponent extends BasePage {
     ).click();
 
     for (const field of spec.fields) {
+      if (opts.omit?.includes(field.label)) continue; // required-field tests leave this property empty
       await this.setField(field);
     }
+    if (opts.submit === false) return;
+    await this.submitSharedBlockForm(spec.name);
+  }
 
-    // Confirm the block: the Create button of the "Create Shared Block" view.
-    await (
-      await this.waitSmart({
-        role: { role: 'button', name: /^Create$/ },
-        css: 'button:has-text("Create"), span[role="button"]:has-text("Create")',
-        text: 'Create',
-        description: 'Create Shared Block confirm button',
+  protected async submitSharedBlockForm(blockName?: string): Promise<void> {
+    // Blocks with required properties show a Create button. Blocks without any (e.g. Editorial) are created as soon
+    // as the type card is clicked and the editor opens directly, so there is nothing to confirm.
+    const createButton: SmartLocatorOptions = {
+      role: { role: 'button', name: /^Create$/ },
+      css: 'button:has-text("Create"), span[role="button"]:has-text("Create")',
+      text: 'Create',
+      description: 'Create Shared Block confirm button',
+    };
+    const editorOpen = () =>
+      blockName
+        ? this.page.locator(`.content-info-name span.title[title="${blockName}"]`).first().isVisible()
+        : Promise.resolve(false);
+    await expect
+      .poll(async () => (await this.isVisibleSmart({ ...createButton, timeout: 500 })) || (await editorOpen()), {
+        timeout: 30000,
+        message: 'Create button or the opened block editor',
       })
-    ).click();
+      .toBe(true);
+    if (await editorOpen()) return;
+    await (await this.waitSmart(createButton)).click();
     // Back on the page editor with the block listed in the content area.
     await this.waitSmart(this.createContentButton(), 45000);
   }
@@ -410,10 +499,29 @@ export class CmsPageComponent extends BasePage {
     await this.navigateTo(url);
     await expect(this.page.locator('body')).toContainText(spec.name, { ignoreCase: true });
     const entered = [...spec.fields, ...spec.components.flatMap((c) => c.fields)].filter(
-      (f) => f.rendersOnFrontend !== false && f.kind !== 'image'
+      (f) => f.rendersOnFrontend !== false && f.kind !== 'image' && f.kind !== 'link'
     );
+    // Link fields render as <a href>, not as visible text.
+    for (const field of [...spec.fields, ...spec.components.flatMap((c) => c.fields)]) {
+      if (field.kind === 'link' && field.rendersOnFrontend !== false) {
+        await expect(
+          this.page.locator(`a[href*="${field.value}"]`).first(),
+          `link "${field.label}" should render as an anchor to ${field.value}`
+        ).toBeVisible();
+      }
+    }
     for (const field of entered) {
       await expect(this.page.locator('body')).toContainText(field.value);
+    }
+
+    // Structure: each variation renders with its own block markup.
+    for (const component of spec.components) {
+      if (component.frontendSelector) {
+        await expect(
+          this.page.locator(component.frontendSelector).first(),
+          `block "${component.name}" (${component.type}) should render as ${component.frontendSelector}`
+        ).toBeVisible();
+      }
     }
 
     // Images: the site header uses the same logo, so tie each image to its block via the block's first text value.

@@ -1,0 +1,33 @@
+{
+  "pageType": "Standard Page",
+  "name": "QA-Auto-1797249185015",
+  "fields": [
+    {
+      "label": "Main body",
+      "kind": "richtext",
+      "value": "QA page body MXN7REGN"
+    }
+  ],
+  "components": [
+    {
+      "type": "Button",
+      "target": "Large content area",
+      "name": "QA-Auto-1797249185015-button-link",
+      "fields": [
+        {
+          "label": "ButtonText",
+          "propertyName": "buttonText",
+          "kind": "text",
+          "value": "QA Button MXN7REGN",
+          "required": true
+        },
+        {
+          "label": "ButtonLink",
+          "kind": "link",
+          "value": "https://example.com/qa-auto-btn-MXN7REGN",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

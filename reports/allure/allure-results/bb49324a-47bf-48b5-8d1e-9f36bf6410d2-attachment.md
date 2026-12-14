@@ -1,0 +1,547 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - img "logo" [ref=e9] [cursor=pointer]
+        - generic [ref=e10]: Optimizely
+      - button "CMS" [disabled] [ref=e13]:
+        - generic [ref=e15]: CMS
+      - generic [ref=e16]:
+        - button "Search" [ref=e19] [cursor=pointer]:
+          - img [ref=e20]
+        - button "Notifications" [ref=e24] [cursor=pointer]:
+          - img [ref=e26]
+        - generic "Help" [ref=e28]:
+          - button [ref=e29] [cursor=pointer]:
+            - img [ref=e34]
+        - generic "shreeshailkadakol" [ref=e36]:
+          - button [ref=e37] [cursor=pointer]:
+            - img [ref=e42]
+  - generic [ref=e50]:
+    - link "Dashboard" [ref=e52] [cursor=pointer]:
+      - /url: /Optimizely/CMS/dashboard
+      - img [ref=e54]
+      - generic [ref=e56]: Dashboard
+    - link "Edit" [ref=e58] [cursor=pointer]:
+      - /url: /Optimizely/CMS/
+      - img [ref=e60]
+      - generic [ref=e62]: Edit
+    - link "Reports" [ref=e64] [cursor=pointer]:
+      - /url: /Optimizely/CMS/reports
+      - img [ref=e66]
+      - generic [ref=e68]: Reports
+    - link "Settings" [ref=e70] [cursor=pointer]:
+      - /url: /Optimizely/Settings/default
+      - img [ref=e72]
+      - generic [ref=e74]: Settings
+  - generic [ref=e78]:
+    - generic:
+      - generic:      +                                                                       
+    - generic [ref=e79]:
+      - toolbar [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - button "Toggle navigation pane" [ref=e84] [cursor=pointer]:
+              - generic [ref=e85]: 
+            - button [ref=e86] [cursor=pointer]
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - button "+" [ref=e90] [cursor=pointer]:
+                - generic [ref=e91]: +
+                - text:   
+              - button [ref=e92] [cursor=pointer]
+            - generic [ref=e95]:
+              - generic [ref=e96]:
+                - generic [ref=e97]: Start
+                - generic [ref=e98]:
+                  - img [ref=e99]
+                  - generic "QA-Auto Component Automation Demo MXN5XRRN" [ref=e101]
+              - generic [ref=e103] [cursor=pointer]:
+                - img [ref=e104]
+                - img [ref=e108]
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - 'button "Language : English (Master)" [ref=e114] [cursor=pointer]':
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - text: Language
+                  - generic [ref=e119]: ":"
+                - generic [ref=e120]: English (Master)
+              - img [ref=e122]
+            - 'button "View as Audience : Everyone" [ref=e126] [cursor=pointer]':
+              - generic [ref=e129]:
+                - generic [ref=e130]:
+                  - text: View as Audience
+                  - generic [ref=e131]: ":"
+                - generic [ref=e132]: Everyone
+              - img [ref=e134]
+            - 'button "Variations : Original" [ref=e138] [cursor=pointer]':
+              - generic [ref=e141]:
+                - generic [ref=e142]:
+                  - text: Variations
+                  - generic [ref=e143]: ":"
+                - generic [ref=e144]: Original
+              - img [ref=e146]
+            - button "Show Comments" [ref=e148] [cursor=pointer]:
+              - generic [ref=e149]: 
+            - button [ref=e150] [cursor=pointer]
+            - generic [ref=e151]:
+              - button "Compare different versions" [ref=e152] [cursor=pointer]
+              - button [ref=e154] [cursor=pointer]
+              - text:  
+            - text: 
+            - generic [ref=e156]:
+              - button "Options" [ref=e158] [cursor=pointer]:
+                - generic [ref=e159]: Options
+                - generic [ref=e160]: 
+              - button [ref=e161] [cursor=pointer]
+            - generic [ref=e162]:
+              - generic [ref=e163]:
+                - button " " [ref=e165] [cursor=pointer]:
+                  - generic [ref=e166]: 
+                  - generic [ref=e167]: 
+                - button [ref=e168] [cursor=pointer]
+              - text:  
+          - generic [ref=e169]:
+            - button "Toggle assets pane" [ref=e170] [cursor=pointer]:
+              - generic [ref=e171]: 
+            - button [ref=e172] [cursor=pointer]
+      - generic [ref=e177]:
+        - text:  +
+        - generic [ref=e182]:
+          - complementary [ref=e183]:
+            - generic [ref=e184]:
+              - generic [ref=e185]:
+                - generic [ref=e186]:
+                  - generic:
+                    - img
+                  - textbox "Filter by name" [ref=e187]
+                - 'button "Group : All" [ref=e189] [cursor=pointer]':
+                  - generic [ref=e190]:
+                    - generic [ref=e192]:
+                      - generic [ref=e193]:
+                        - text: Group
+                        - generic [ref=e194]: ":"
+                      - generic [ref=e195]: All
+                    - img [ref=e196]
+              - generic [ref=e199]:
+                - generic [ref=e200]:
+                  - heading "Content" [level=5] [ref=e202]
+                  - list [ref=e203]:
+                    - listitem [ref=e204]:
+                      - generic [ref=e205]:
+                        - generic [ref=e206]: Category
+                        - img [ref=e210] [cursor=pointer]
+                      - generic [ref=e214]:
+                        - generic [ref=e216]: Add one or more categories
+                        - generic [ref=e217] [cursor=pointer]: 
+                    - listitem [ref=e218]:
+                      - generic [ref=e219]:
+                        - generic [ref=e220]: ContentAreaCssClass
+                        - img [ref=e221]
+                      - textbox [ref=e226]
+                    - listitem [ref=e227]:
+                      - generic [ref=e228]:
+                        - generic [ref=e229]: Teaser image
+                        - img [ref=e233] [cursor=pointer]
+                      - generic [ref=e239]:
+                        - text: 
+                        - link " Drop content here or Select Image" [ref=e240] [cursor=pointer]:
+                          - /url: "#"
+                          - generic [ref=e242]:
+                            - text: 
+                            - generic [ref=e243]: Drop content here or
+                            - generic [ref=e244]:
+                              - button "Select Image" [ref=e245]:
+                                - generic [ref=e246]: Select Image
+                              - button [ref=e247]
+                        - text: 
+                    - listitem [ref=e248]:
+                      - generic [ref=e249]:
+                        - generic [ref=e250]: Teaser text
+                        - img [ref=e254] [cursor=pointer]
+                      - textbox [ref=e258]
+                    - listitem [ref=e259]:
+                      - generic [ref=e260]:
+                        - generic [ref=e261]: Main body
+                        - img [ref=e265] [cursor=pointer]
+                      - application [ref=e272]:
+                        - generic [ref=e273]:
+                          - group [ref=e276]:
+                            - toolbar [ref=e277]:
+                              - button "Block Paragraph" [ref=e278]:
+                                - generic [ref=e279]: Paragraph
+                                - img [ref=e281]
+                              - button "Bold" [ref=e283]:
+                                - img [ref=e285]
+                              - button "Italic" [ref=e287]:
+                                - img [ref=e289]
+                              - button "Alignment left" [ref=e291]:
+                                - img [ref=e294]
+                                - img [ref=e297]
+                              - button "Numbered list" [ref=e299]:
+                                - img [ref=e301]
+                              - button "Bullet list" [ref=e303]:
+                                - img [ref=e305]
+                              - button "Decrease indent" [disabled] [ref=e307]:
+                                - img [ref=e309]
+                              - button "Increase indent" [ref=e311]:
+                                - img [ref=e313]
+                              - button "Insert/edit link" [disabled] [ref=e315]:
+                                - img [ref=e317]
+                              - button "Anchor" [ref=e319]:
+                                - img [ref=e321]
+                              - button "Insert/edit image" [ref=e323]:
+                                - img [ref=e325]
+                              - button "Image Editor" [disabled] [ref=e327]:
+                                - img [ref=e329]
+                              - button "Add local block" [ref=e331]:
+                                - generic [ref=e333]: 
+                                - img [ref=e334]
+                              - button "Personalized Content" [disabled] [ref=e336]:
+                                - generic [ref=e338]: 
+                          - iframe [ref=e341]:
+                            - generic "Rich Text Area. Press ALT-0 for help." [active] [ref=f14e1]:
+                              - paragraph [ref=f14e2]: QA body QA-Auto Component Automation Demo MXN5XRRN
+                        - generic [ref=e342]:
+                          - generic [ref=e343]:
+                            - navigation [ref=e344]:
+                              - button "p" [ref=e345]
+                            - generic [ref=e346]: Press Alt+0 for help
+                          - generic "Press the arrow keys to resize the editor." [ref=e347]:
+                            - img [ref=e348]
+                    - listitem [ref=e351]:
+                      - generic [ref=e353]: Large content area
+                      - generic [ref=e357]:
+                        - generic [ref=e358]:
+                          - text: 
+                          - tree "undefined" [ref=e359]:
+                            - 'generic "QA-Auto-1797246122968-banner, Content Reference: 21334 (Type: Teaser)" [ref=e360]':
+                              - text: 
+                              - treeitem "QA-Auto-1797246122968-banner" [ref=e361] [cursor=pointer]
+                              - text:  
+                        - generic [ref=e363]:
+                          - text: 
+                          - generic [ref=e364]: Drop content here or
+                          - generic [ref=e366]:
+                            - button "Select Content" [ref=e368] [cursor=pointer]:
+                              - generic [ref=e369]: Select Content
+                              - generic [ref=e370]: 
+                            - button [ref=e371] [cursor=pointer]
+                - generic [ref=e372]:
+                  - heading "SEO" [level=5] [ref=e374]
+                  - list [ref=e375]:
+                    - listitem [ref=e376]:
+                      - generic [ref=e378]: Title
+                      - textbox [ref=e382]
+                    - listitem [ref=e383]:
+                      - generic [ref=e385]: Keywords
+                      - generic [ref=e388]:
+                        - grid
+                        - generic [ref=e389]:
+                          - button "Add String" [ref=e390] [cursor=pointer]:
+                            - generic [ref=e391]: +
+                          - button [ref=e392] [cursor=pointer]
+                    - listitem [ref=e393]:
+                      - generic [ref=e394]:
+                        - generic [ref=e395]: Page description
+                        - img [ref=e399] [cursor=pointer]
+                      - textbox [ref=e403]
+                    - listitem [ref=e404]:
+                      - generic [ref=e405]:
+                        - checkbox [ref=e408]
+                        - generic [ref=e409]:
+                          - generic [ref=e410]: Disable indexing
+                          - img [ref=e414] [cursor=pointer]
+                - generic [ref=e416]:
+                  - heading "Settings" [level=5] [ref=e418]
+                  - list [ref=e419]:
+                    - listitem [ref=e420]:
+                      - generic [ref=e421]:
+                        - generic [ref=e422]: Name in URL
+                        - img [ref=e426] [cursor=pointer]
+                      - generic [ref=e430]:
+                        - generic "qa-auto-component-automation-demo-mxn5xrrn" [ref=e431]
+                        - link "Change" [ref=e432] [cursor=pointer]:
+                          - /url: "#"
+                    - listitem [ref=e433]:
+                      - generic [ref=e434]:
+                        - generic [ref=e435]: Simple address
+                        - img [ref=e439] [cursor=pointer]
+                      - link "Change" [ref=e444] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=e445]:
+                      - generic [ref=e446]:
+                        - checkbox [checked] [ref=e449]
+                        - generic [ref=e450]:
+                          - generic [ref=e451]: Display in navigation
+                          - img [ref=e455] [cursor=pointer]
+                    - listitem [ref=e457]:
+                      - generic [ref=e458]:
+                        - generic [ref=e459]: Content type
+                        - img [ref=e463] [cursor=pointer]
+                      - link "Standard Page" [ref=e467] [cursor=pointer]:
+                        - /url: /Optimizely/Settings/default#/ContentTypes/edit-content-type/19
+                    - listitem [ref=e468]:
+                      - generic [ref=e470]: Content ID
+                      - generic [ref=e472]: 37b71401-2a9a-4080-80da-9d4703837fff
+                    - listitem [ref=e473]:
+                      - generic [ref=e474]:
+                        - generic [ref=e475]: Published
+                        - img [ref=e479] [cursor=pointer]
+                      - generic [ref=e483]:
+                        - text:  
+                        - generic [ref=e485]: Today, 4:32 PM
+                        - link "Change" [ref=e486] [cursor=pointer]:
+                          - /url: "#"
+                    - listitem [ref=e487]:
+                      - generic [ref=e488]:
+                        - generic [ref=e489]: Created
+                        - generic [ref=e490]: "*"
+                        - img [ref=e494] [cursor=pointer]
+                      - generic [ref=e498]:
+                        - text:  
+                        - generic [ref=e500]: Today, 4:32 PM
+                        - link "Change" [ref=e501] [cursor=pointer]:
+                          - /url: "#"
+                    - listitem [ref=e502]:
+                      - generic [ref=e503]:
+                        - generic [ref=e504]: Modified
+                        - img [ref=e505]
+                        - img [ref=e510] [cursor=pointer]
+                      - generic [ref=e516]: Today, 4:32 PM
+                    - listitem [ref=e517]:
+                      - generic [ref=e518]:
+                        - checkbox [ref=e521]
+                        - generic [ref=e522]:
+                          - generic [ref=e523]: Update modified date
+                          - img [ref=e527] [cursor=pointer]
+                    - listitem [ref=e529]:
+                      - generic [ref=e530]:
+                        - generic [ref=e531]: Sort subpages
+                        - img [ref=e535] [cursor=pointer]
+                      - listbox [ref=e539] [cursor=pointer]:
+                        - option "According to creation date (latest first)" [ref=e540]
+                        - text:  
+                    - listitem [ref=e541]:
+                      - generic [ref=e542]:
+                        - generic [ref=e543]: Sort index
+                        - img [ref=e547] [cursor=pointer]
+                      - generic [ref=e550]:
+                        - generic [ref=e551] [cursor=pointer]:
+                          - generic [ref=e553]: 
+                          - generic [ref=e555]: 
+                        - spinbutton [ref=e557]: "609"
+                    - listitem [ref=e558]:
+                      - generic [ref=e559]:
+                        - generic [ref=e560]: Shortcut
+                        - img [ref=e564] [cursor=pointer]
+                      - generic [ref=e568]:
+                        - generic [ref=e569]: No shortcut
+                        - button "Manage" [ref=e570] [cursor=pointer]:
+                          - generic [ref=e571]: Manage
+                        - button [ref=e572] [cursor=pointer]
+                    - listitem [ref=e573]:
+                      - generic [ref=e574]:
+                        - checkbox [ref=e577]
+                        - generic [ref=e578]:
+                          - generic [ref=e579]: Hide site header
+                          - img [ref=e583] [cursor=pointer]
+                    - listitem [ref=e585]:
+                      - generic [ref=e586]:
+                        - checkbox [ref=e589]
+                        - generic [ref=e590]:
+                          - generic [ref=e591]: Hide site footer
+                          - img [ref=e595] [cursor=pointer]
+          - iframe [ref=e604]:
+            - generic [active] [ref=f13e1]:
+              - banner [ref=f13e2]:
+                - navigation [ref=f13e4]:
+                  - generic [ref=f13e5]:
+                    - link "Alloy - collaboration, communication and project management online" [ref=f13e6] [cursor=pointer]:
+                      - /url: /Optimizely/CMS/Content/en/,,6/?epieditmode=true
+                      - img [ref=f13e8]
+                    - list [ref=f13e10]:
+                      - listitem [ref=f13e11]:
+                        - link "Alloy Plan" [ref=f13e12] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/alloy-plan,,7/?epieditmode=true
+                      - listitem [ref=f13e13]:
+                        - link "Alloy Track" [ref=f13e14] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/alloy-track,,8/?epieditmode=true
+                      - listitem [ref=f13e15]:
+                        - link "Alloy Meet" [ref=f13e16] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/alloy-meet,,10/?epieditmode=true
+                      - listitem [ref=f13e17]:
+                        - link "About us" [ref=f13e18] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us,,11/?epieditmode=true
+                      - listitem [ref=f13e19]:
+                        - link "New Page" [ref=f13e20] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/new-page,,103/?epieditmode=true
+                      - listitem [ref=f13e21]:
+                        - link "QA-Auto-1796886824642" [ref=f13e22] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/qa-auto-1796886824642,,20322/?epieditmode=true
+                      - listitem [ref=f13e23]:
+                        - link "QA-Auto-1796886826345" [ref=f13e24] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/qa-auto-1796886826345,,20323/?epieditmode=true
+                      - listitem [ref=f13e25]:
+                        - link "QA-Auto Component Automation Demo MXN5XRRN" [ref=f13e26] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/qa-auto-component-automation-demo-mxn5xrrn,,21335/?epieditmode=true
+              - generic [ref=f13e27]:
+                - navigation "breadcrumb" [ref=f13e28]:
+                  - list [ref=f13e29]:
+                    - listitem [ref=f13e30]:
+                      - link "Start" [ref=f13e31] [cursor=pointer]:
+                        - /url: /Optimizely/CMS/Content/en/,,6/?epieditmode=true
+                    - listitem [ref=f13e32]: / QA-Auto Component Automation Demo MXN5XRRN
+                - generic [ref=f13e33]:
+                  - generic [ref=f13e34]:
+                    - list
+                  - generic [ref=f13e35]:
+                    - generic [ref=f13e36]:
+                      - heading "QA-Auto Component Automation Demo MXN5XRRN" [level=1] [ref=f13e37]
+                      - paragraph [ref=f13e38]
+                      - paragraph [ref=f13e41]: QA body QA-Auto Component Automation Demo MXN5XRRN
+                    - generic [ref=f13e44]:
+                      - img [ref=f13e46]
+                      - heading "QA Teaser Heading MXN5XRRN" [level=2] [ref=f13e47]
+                      - paragraph [ref=f13e48]: QA teaser text MXN5XRRN
+              - contentinfo [ref=f13e49]:
+                - generic [ref=f13e51]:
+                  - generic [ref=f13e52]:
+                    - heading "Products" [level=3] [ref=f13e53]
+                    - list [ref=f13e54]:
+                      - listitem [ref=f13e55]:
+                        - link "Alloy Plan" [ref=f13e56] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/alloy-plan,,7/?epieditmode=true
+                      - listitem [ref=f13e57]:
+                        - link "Alloy Track" [ref=f13e58] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/alloy-track,,8/?epieditmode=true
+                      - listitem [ref=f13e59]:
+                        - link "Alloy Meet" [ref=f13e60] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/alloy-meet,,10/?epieditmode=true
+                  - generic [ref=f13e61]:
+                    - heading "The Company" [level=3] [ref=f13e62]
+                    - list [ref=f13e63]:
+                      - listitem [ref=f13e64]:
+                        - link "About us" [ref=f13e65] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us,,11/?epieditmode=true
+                      - listitem [ref=f13e66]:
+                        - link "News & Events" [ref=f13e67] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us/news-events,,12/?epieditmode=true
+                      - listitem [ref=f13e68]:
+                        - link "Management" [ref=f13e69] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us/management,,28/?epieditmode=true
+                      - listitem [ref=f13e70]:
+                        - link "Contact us" [ref=f13e71] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us/contact-us,,29/?epieditmode=true
+                      - listitem [ref=f13e72]:
+                        - link "Become a reseller" [ref=f13e73] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us/become-a-reseller,,30/?epieditmode=true
+                  - generic [ref=f13e74]:
+                    - heading "News & Events" [level=3] [ref=f13e75]
+                    - list [ref=f13e76]:
+                      - listitem [ref=f13e77]:
+                        - link "Events" [ref=f13e78] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us/news-events/events,,13/?epieditmode=true
+                      - listitem [ref=f13e79]:
+                        - link "Press Releases" [ref=f13e80] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us/news-events/press-releases,,17/?epieditmode=true
+                  - generic [ref=f13e81]:
+                    - heading "Customer Zone" [level=3] [ref=f13e82]
+                    - list [ref=f13e83]:
+                      - listitem [ref=f13e84]:
+                        - link "Reseller extranet" [ref=f13e85] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/about-us/become-a-reseller,,30/?epieditmode=true
+                    - list [ref=f13e86]:
+                      - listitem [ref=f13e87]:
+                        - link "Log out" [ref=f13e88] [cursor=pointer]:
+                          - /url: /Optimizely/CMS/Content/en/qa-auto-component-automation-demo-mxn5xrrn,,21335_23335/Logout?epieditmode=true
+    - generic:
+      - generic:      +                  +    +                   
+  - text:                                    
+  - generic [ref=e617]:
+    - button [ref=e618] [cursor=pointer]:
+      - img [ref=e619]
+    - banner [ref=e621]:
+      - heading "Create Page" [level=2] [ref=e622]
+    - generic [ref=e625]:
+      - group [ref=e626]:
+        - generic [ref=e628]:
+          - generic [ref=e629]:
+            - text: Name
+            - generic [ref=e630]: "*"
+          - textbox "add_layout_name-input" [active] [ref=e631]:
+            - /placeholder: Enter a name
+            - text: QA-Auto Component Automation Other MXN5XRRN
+      - group [ref=e632]:
+        - generic [ref=e633]: Start from
+        - generic [ref=e634]:
+          - generic [ref=e635]:
+            - generic:
+              - img
+            - textbox "Filter by name" [ref=e636]
+          - 'button "Type : All" [ref=e639] [cursor=pointer]':
+            - generic [ref=e640]:
+              - generic [ref=e642]:
+                - generic [ref=e643]:
+                  - text: Type
+                  - generic [ref=e644]: ":"
+                - generic [ref=e646]: All
+              - img [ref=e647]
+          - 'button "Has Layout : Any" [ref=e651] [cursor=pointer]':
+            - generic [ref=e652]:
+              - generic [ref=e654]:
+                - generic [ref=e655]:
+                  - text: Has Layout
+                  - generic [ref=e656]: ":"
+                - generic [ref=e658]: Any
+              - img [ref=e659]
+      - generic [ref=e663]:
+        - generic "Article" [ref=e665] [cursor=pointer]:
+          - img "Article" [ref=e668]
+          - generic [ref=e669]:
+            - img [ref=e670]
+            - generic [ref=e672]: Article
+        - generic "Contact" [ref=e674] [cursor=pointer]:
+          - img "Contact" [ref=e677]
+          - generic [ref=e678]:
+            - img [ref=e679]
+            - generic [ref=e681]: Contact
+        - generic "Container Page" [ref=e683] [cursor=pointer]:
+          - img "Container Page" [ref=e686]
+          - generic [ref=e687]:
+            - img [ref=e688]
+            - generic [ref=e690]: Container Page
+        - generic "Landing Page" [ref=e692] [cursor=pointer]:
+          - img "Landing Page" [ref=e695]
+          - generic [ref=e696]:
+            - img [ref=e697]
+            - generic [ref=e699]: Landing Page
+        - generic "News Page" [ref=e701] [cursor=pointer]:
+          - img "News Page" [ref=e704]
+          - generic [ref=e705]:
+            - img [ref=e706]
+            - generic [ref=e708]: News Page
+        - generic "Product" [ref=e710] [cursor=pointer]:
+          - img "Product" [ref=e713]
+          - generic [ref=e714]:
+            - img [ref=e715]
+            - generic [ref=e717]: Product
+        - generic "Search Page" [ref=e719] [cursor=pointer]:
+          - img "Search Page" [ref=e722]
+          - generic [ref=e723]:
+            - img [ref=e724]
+            - generic [ref=e726]: Search Page
+        - generic "Standard Page" [ref=e728] [cursor=pointer]:
+          - img "Standard Page" [ref=e731]
+          - generic [ref=e732]:
+            - img [ref=e733]
+            - generic [ref=e735]: Standard Page
+    - contentinfo [ref=e736]:
+      - generic [ref=e740]:
+        - button "Cancel" [ref=e741] [cursor=pointer]
+        - button "Create" [disabled] [ref=e742]
+```

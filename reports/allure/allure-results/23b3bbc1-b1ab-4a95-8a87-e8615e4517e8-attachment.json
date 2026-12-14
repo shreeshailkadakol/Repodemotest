@@ -1,0 +1,24 @@
+{
+  "pageName": "QA-Auto-1797250055498",
+  "component": {
+    "type": "Jumbotron",
+    "target": "Large content area",
+    "name": "QA-Auto-1797250055498-jumbotron",
+    "fields": [
+      {
+        "label": "Button text",
+        "propertyName": "buttonText",
+        "kind": "text",
+        "value": "QA Go MXN8A24Q",
+        "required": true
+      },
+      {
+        "label": "Button link",
+        "kind": "link",
+        "value": "https://example.com/qa-auto-MXN8A24Q",
+        "required": true
+      }
+    ]
+  },
+  "omitted": "Button link"
+}

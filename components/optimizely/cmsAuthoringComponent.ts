@@ -1,0 +1,247 @@
+import { Page, Browser, BrowserContext, expect } from '@playwright/test';
+import { CmsPageComponent, CmsComponentSpec, CmsFieldValue, CmsPageSpec } from './cmsPageComponent';
+
+/**
+ * Reusable authoring + validation layer on top of CmsPageComponent.
+ * Holds what every component scenario (text, assets, shared, variations) needs:
+ *  - authorPage(): create page -> populate -> verify -> publish -> verify CMS + frontend
+ *  - verifyComponentInEditorPreview(): validates a block's property values in the CMS editor preview
+ *  - Assets pane helpers used by CmsAssetComponent and CmsSharedBlockComponent
+ *
+ * DOM notes: the "Toggle assets pane" title mirrors the verified "Toggle navigation pane" button but is
+ * NOT yet confirmed on the live DOM (CMS was not reachable when this was written). Run the
+ * playwright-dom-inspection skill against the Assets pane and adjust the locators below if needed.
+ */
+export class CmsAuthoringComponent extends CmsPageComponent {
+  constructor(page: Page, browser: Browser, context: BrowserContext) {
+    super(page, browser, context);
+  }
+
+  /** Editor preview iframe (the page rendered in edit mode). */
+  protected readonly previewFrame = 'iframe[src*="epieditmode"]';
+
+  // ---------- Page-level flow ----------
+
+  /** Create + populate + validate CMS state. Does not publish. */
+  async authorPage(spec: CmsPageSpec): Promise<void> {
+    await this.createPage(spec.name, spec.pageType);
+    await this.populatePage(spec);
+    for (const field of spec.fields) {
+      await this.verifyFieldSaved(field);
+    }
+    for (const component of spec.components) {
+      await this.verifyComponentInArea(component);
+      await this.verifyComponentInEditorPreview(component);
+    }
+  }
+
+  /** Full flow: author, publish, validate the CMS state and the published frontend. */
+  async authorPublishAndValidate(spec: CmsPageSpec): Promise<void> {
+    await this.authorPage(spec);
+    await this.publish();
+    await this.verifyPublishedInCms();
+    await this.verifyPublishedOnFrontend(spec);
+  }
+
+  /** Registers inline-created blocks too, so CMS_CLEANUP=delete also removes them after their page. */
+  async addComponent(spec: CmsComponentSpec): Promise<void> {
+    await super.addComponent(spec);
+    this.createdAssetItems.push(spec.name);
+  }
+
+  // ---------- Property validation (CMS layer) ----------
+
+  /**
+   * Block properties live inside the block's own form, which the page editor does not keep open, so the
+   * saved values are validated through the editor preview (the page rendered in edit mode).
+   * Image fields are validated by waitForImageUploaded (src + naturalWidth).
+   */
+  async verifyComponentInEditorPreview(component: CmsComponentSpec, timeout = 30000): Promise<void> {
+    await this.waitSmart({
+      css: this.previewFrame,
+      xpath: '//iframe[contains(@src,"epieditmode")]',
+      description: 'editor preview frame',
+    });
+    const preview = this.page.frameLocator(this.previewFrame).locator('body');
+    for (const field of component.fields) {
+      if (field.kind === 'image' || field.rendersOnFrontend === false) continue;
+      if (field.kind === 'link') {
+        await expect(
+          this.page.frameLocator(this.previewFrame).locator(`a[href*="${field.value}"]`).first(),
+          `link "${field.label}" of block "${component.name}" in the editor preview`
+        ).toBeVisible({ timeout });
+        continue;
+      }
+      await expect(preview, `"${field.label}" of block "${component.name}" in the editor preview`).toContainText(
+        field.value,
+        { timeout }
+      );
+    }
+    if (component.fields.some((f) => f.kind === 'image')) {
+      await this.waitForImageUploaded(component, timeout);
+    }
+  }
+
+  // ---------- Assets pane ----------
+
+  protected assetsSearchBox = () => ({
+    css: '.epi-hierarchicalList .epi-gadgetInnerToolbar input.dijitInputInner:visible',
+    role: { role: 'textbox' as const, name: /search/i },
+    description: 'Assets pane search box',
+  });
+
+  /** Opens the Assets pane if it is not already open. */
+  async openAssetsPane(): Promise<void> {
+    if (await this.isVisibleSmart({ ...this.assetsSearchBox(), timeout: 1000 })) return;
+    await this.clickSmart({
+      css: 'span[role="button"][title="Toggle assets pane"]',
+      title: 'Toggle assets pane',
+      description: 'Toggle assets pane button',
+    });
+    await this.waitSmart(this.assetsSearchBox());
+  }
+
+  /** Searches the Assets pane (Media and Blocks) and returns once the named row is visible. */
+  async searchAssets(name: string): Promise<void> {
+    await this.openAssetsPane();
+    const box = await this.findSmart(this.assetsSearchBox());
+    await box.fill(name);
+    await box.press('Enter');
+    await this.waitSmart({
+      css: `div.dgrid-row:visible:has(.dojoxEllipsis[title^="${name}"]), div.dijitTreeRow[title^="${name}"], [role="row"]:has-text("${name}"), [role="treeitem"]:has-text("${name}")`,
+      text: name,
+      description: `Assets pane result "${name}"`,
+    });
+  }
+
+  // ---------- Required-field validation (negative) ----------
+
+  /** Visible validation feedback: Dojo error styling, aria-invalid, or a "required" message. */
+  protected validationFeedback() {
+    return this.page.locator(
+      '.dijitError:visible, .dijitValidationTextBox.dijitTextBoxError:visible, [aria-invalid="true"]:visible, .epi-form-container__section__error:visible, :text-matches("required|cannot be empty|must be", "i"):visible'
+    );
+  }
+
+  /**
+   * Opens "Create Shared Block" (from a content area), leaves ONE required property empty and submits.
+   * Expects the CMS to refuse: validation feedback is shown and the block is NOT listed in the area.
+   * Then fills the property and confirms the block is created (proves the blocker was that property).
+   * UNVERIFIED DOM: the exact error markup is matched generically by validationFeedback().
+   */
+  async verifyRequiredFieldBlocksCreate(component: CmsComponentSpec, missing: CmsFieldValue): Promise<void> {
+    await (await this.waitSmart(this.selectContentButton(component.target))).click();
+    await (await this.waitSmart(this.menuItem('Create a new Block'))).click();
+    await this.fillSharedBlockForm(component, { omit: [missing.label], submit: false });
+    await this.submitSharedBlockForm().catch(() => undefined); // may time out waiting for the editor: that is the expected block
+
+    await expect(
+      this.validationFeedback().first(),
+      `leaving "${missing.label}" empty must show validation feedback`
+    ).toBeVisible({ timeout: 15000 });
+    expect(
+      await this.isVisibleSmart({ text: component.name, description: 'block listed in content area', timeout: 1500 }) &&
+        (await this.isVisibleSmart({ ...this.createContentButton(), timeout: 500 })),
+      `block "${component.name}" must NOT be created without "${missing.label}"`
+    ).toBe(false);
+
+    await this.setField(missing);
+    await this.submitSharedBlockForm();
+    await this.verifyComponentInArea(component);
+  }
+
+  /** Page name is mandatory: an empty name keeps the Create dialog open and no page is created. */
+  async verifyPageNameRequired(pageType: string): Promise<void> {
+    await this.openCreatePageDialog();
+    const name = await this.findSmart({
+      placeholder: 'Enter a name',
+      css: 'input[placeholder="Enter a name"]',
+      description: 'Create dialog name input',
+    });
+    await name.fill('');
+    await (await this.waitSmart(this.typeTile(pageType))).click();
+    // Verified live: with an empty name the Create button is disabled, which is itself the rejection.
+    // If a build leaves it enabled, clicking must still keep the dialog open.
+    const create = this.page.locator('button.oui-button--highlight:has-text("Create")').first();
+    if (await create.isEnabled()) await create.click();
+    else await expect(create, 'Create must be disabled while the name is empty').toBeDisabled();
+    await expect(name, 'dialog must stay open when the name is empty').toBeVisible();
+    await this.clickSmart({
+      css: 'button:has-text("Cancel")',
+      role: { role: 'button', name: /^Cancel$/ },
+      text: 'Cancel',
+      description: 'Create dialog Cancel button',
+    });
+  }
+
+  // ---------- Delete from the Assets pane (assets and shared blocks) ----------
+
+  /** Names of assets / shared blocks created by this instance; removed by cleanupCreatedPages() when CMS_CLEANUP=delete. */
+  readonly createdAssetItems: string[] = [];
+
+  /**
+   * Moves ONE automation-created asset or shared block to the Trash. Refuses names not starting "QA-Auto".
+   * Mirrors the verified page delete (hover row -> context-menu icon -> "Move to Trash" -> confirm dialog),
+   * but in the Assets pane. UNVERIFIED DOM for the Assets pane rows.
+   */
+  async deleteAssetItem(name: string): Promise<void> {
+    if (!CmsAuthoringComponent.DELETABLE_PREFIX.test(name)) {
+      throw new Error(`Refusing to delete "${name}": only items named "QA-Auto*" may be removed by automation.`);
+    }
+    const rowSelector = `div.dgrid-row:visible:has(.dojoxEllipsis[title^="${name}"])`;
+    const row = this.page.locator(rowSelector).first();
+    // Media and shared blocks live on separate tabs of the Assets pane: look on each until the row shows up.
+    await this.openAssetsPane();
+    let found = false;
+    for (const tab of ['Media', 'Shared Blocks']) {
+      await this.page.getByRole('tab', { name: tab }).click();
+      const box = this.page.locator('.epi-hierarchicalList .epi-gadgetInnerToolbar input.dijitInputInner:visible').first();
+      await box.fill(name);
+      await box.press('Enter');
+      found = await row.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false);
+      if (found) break;
+    }
+    expect(found, `"${name}" should be listed in the Assets pane (Media or Shared Blocks)`).toBe(true);
+    await row.hover();
+    await row.locator('span.epi-iconContextMenu').first().dispatchEvent('click');
+    await (
+      await this.waitSmart({
+        css: '.dijitMenuItem:has-text("Move to Trash"):visible',
+        description: 'Assets pane menu "Move to Trash"',
+      })
+    ).click();
+    const dialog = this.page.locator('div[role="dialog"]:visible');
+    await expect(dialog).toContainText(name); // the confirmation must name exactly this item
+    await (
+      await this.waitSmart({
+        css: 'div[role="dialog"] span[role="button"]:has-text("Move to Trash")',
+        description: 'confirm dialog "Move to Trash" button',
+      })
+    ).click();
+    await expect
+      .poll(async () => this.page.locator(rowSelector).count(), {
+        timeout: 30000,
+        message: `"${name}" should disappear from the Assets pane`,
+      })
+      .toBe(0);
+  }
+
+  /** Pages first (they reference blocks/assets), then blocks and assets. Never throws; leftovers are reported. */
+  async cleanupCreatedPages(): Promise<{ deleted: string[]; leftovers: string[] }> {
+    const result = await super.cleanupCreatedPages();
+    for (const name of this.createdAssetItems) {
+      if (!CmsPageComponent.cleanupEnabled) {
+        result.leftovers.push(name);
+        continue;
+      }
+      try {
+        await this.deleteAssetItem(name);
+        result.deleted.push(name);
+      } catch (error) {
+        console.warn(`Cleanup failed for "${name}": ${(error as Error).message.split('\n')[0]}`);
+        result.leftovers.push(name);
+      }
+    }
+    return result;
+  }
+}

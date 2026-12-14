@@ -1,0 +1,33 @@
+{
+  "demoName": "QA-Auto Component Automation Demo MXN608MJ",
+  "otherName": "QA-Auto Component Automation Other MXN608MJ",
+  "block": {
+    "type": "Teaser",
+    "target": "Large content area",
+    "name": "QA-Auto-1797246238129-banner",
+    "fields": [
+      {
+        "label": "Heading",
+        "propertyName": "heading",
+        "kind": "text",
+        "value": "QA Teaser Heading MXN608MJ",
+        "required": true
+      },
+      {
+        "label": "Text",
+        "propertyName": "text",
+        "kind": "textarea",
+        "value": "QA teaser text MXN608MJ",
+        "required": true
+      },
+      {
+        "label": "Image",
+        "kind": "image",
+        "value": "QA-Auto-1797246238123.png",
+        "required": true
+      }
+    ],
+    "frontendSelector": "div.block.teaserblock"
+  },
+  "asset": "QA-Auto-1797246238123.png"
+}

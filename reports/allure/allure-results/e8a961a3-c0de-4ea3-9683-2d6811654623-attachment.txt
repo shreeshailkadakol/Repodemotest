@@ -1,0 +1,7 @@
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "Assets pane search box". Consider updating tests.
+⚠️ SmartLocator: Primary selector failed for "editor preview frame". Consider updating tests.

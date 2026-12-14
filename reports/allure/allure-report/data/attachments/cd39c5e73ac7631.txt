@@ -1,0 +1,10 @@
+✅ SmartLocator: Found "Optimizely login username field" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely login password field" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely login submit button" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "Optimizely CMS navigation" using id-attribute (attempt 1/2)
+✅ SmartLocator: Found "CMS toolbar Create (+) button" using semantic-title (attempt 1/2)
+✅ SmartLocator: Found "CMS toolbar Create (+) button" using semantic-title (attempt 1/2)
+ROWS
+DIV.dojoxEllipsis[|QA-Auto-1797245414852.png, Content Reference: 21321 (Type: Image)] < DIV..dgrid-row.dgrid-row-even[|] < DIV.dgrid-content.ui-widget-content[|] < DIV.dgrid-scroller.dojoDndContainer.dojoDndSource[|] < DIV.dgrid.dgrid-list.ui-widget[grid|] < DIV.dijitLayoutContainer.dijitContainer.epi-contentList[|]
+DIV.dojoxEllipsis[|QA-Auto-1797245479461.png, Content Reference: 21322 (Type: Image)] < DIV..dgrid-row.dgrid-row-odd[|] < DIV.dgrid-content.ui-widget-content[|] < DIV.dgrid-scroller.dojoDndContainer.dojoDndSource[|] < DIV.dgrid.dgrid-list.ui-widget[grid|] < DIV.dijitLayoutContainer.dijitContainer.epi-contentList[|]
+DIV.dojoxEllipsis[|QA-Auto-1797245503123.png, Content Reference: 21323 (Type: Image)] < DIV..dgrid-row.ui-state-default[|] < DIV.dgrid-content.ui-widget-content[|] < DIV.dgrid-scroller.dojoDndContainer.dojoDndSource[|] < DIV.dgrid.dgrid-list.ui-widget[grid|] < DIV.dijitLayoutContainer.dijitContainer.epi-contentList[|]

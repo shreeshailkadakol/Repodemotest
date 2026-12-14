@@ -1,0 +1,24 @@
+{
+  "block": {
+    "type": "Editorial",
+    "target": "Large content area",
+    "name": "QA-Auto-1797248687538-shared",
+    "fields": [
+      {
+        "label": "Main body",
+        "kind": "richtext",
+        "value": "QA editorial body MXN7GQLU"
+      }
+    ],
+    "frontendSelector": "div.block.editorialblock"
+  },
+  "pageNames": [
+    "QA-Auto-1797248687538-pageA",
+    "QA-Auto-1797248687538-pageB"
+  ],
+  "updatedField": {
+    "label": "Main body",
+    "kind": "richtext",
+    "value": "QA shared UPDATED MXN7GQLU"
+  }
+}
