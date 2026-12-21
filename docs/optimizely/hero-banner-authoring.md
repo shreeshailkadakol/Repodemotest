@@ -1,28 +1,12 @@
-# Optimizely CMS: Hero Banner component authoring
+# Optimizely CMS: Hero Banner authoring
 
-One workflow: create the Hero Banner as a standalone shared block, publish it, modify it, and validate the saved fields in the CMS. No page is created or visited.
+Test cases: [optimizely-cms-hero-banner.test-cases.md](../test-cases/optimizely/optimizely-cms-hero-banner.test-cases.md).
 Page object: `CmsHeroBannerComponent` (`components/optimizely/cmsHeroBannerComponent.ts`, extends `CmsSharedBlockComponent`).
 Spec: `tests/specs/optimizely/cmsHeroBanner.spec.ts` (`@CmsHeroBanner`). Data: `HERO_BANNER_DATA` in `data/cmsComponentVariations.ts`.
-Run: `npm run test:cms:hero` (QA/sandbox only).
+Run: `npm run test:cms:hero` (QA/sandbox only). Created content is always retained.
 
-## Mapping to this CMS
+Two workflows:
+- **TC-HB01 (page):** create a page, author the Hero Banner (Jumbotron) inline in its content area, publish, validate the frontend (heading, description, CTA text and href, image, button navigation), edit and republish, validate the update.
+- **TC-HB02 (standalone block):** create the Jumbotron as a shared block (Create (+) > Create Shared Block), publish, read the saved fields back. Not placed on a page, so not rendered on the frontend.
 
-| Request | Implementation |
-|---|---|
-| Hero Banner component | **Jumbotron** block (toolbar Create (+) > Create Shared Block) |
-| Heading / Description | Large heading (`heading`) / Small heading (`subHeading`) |
-| CTA text / URL | Button text / Button link (`/products`) |
-| Hero image | existing library asset `logotype.png` (`imageFile`), selected in the image picker |
-| Variation "Image Right" | **Unsupported**: no layout/position property exists. TC-HB02 is skipped with the reason |
-
-Names get `QA-Auto` prefix and a per-run token, so runs never collide. Created blocks are always retained (cleanup is disabled).
-
-## Flow
-
-TC-HB01:
-1. `authorHeroBanner(component)`: create the Jumbotron as a shared block (Button text/link on the create form; image and headings in the block editor), publish.
-2. `verifyBlockFields`: the saved text fields are read back from the block editor.
-
-TC-HB03: as TC-HB01, then `modifyHeroBanner` edits heading, description and CTA text, republishes, and the updated values are read back.
-
-Failures keep a screenshot and video (Playwright config) and the authored spec is attached to the report.
+Request mapping: Hero Banner = **Jumbotron** block; heading/description = Large heading/Small heading; CTA = Button text/Button link (`/products`); image = library asset `logotype.png`. The "Image Right" variation is unsupported (no layout property): TC-HB03 is skipped.

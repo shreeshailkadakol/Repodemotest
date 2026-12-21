@@ -10,6 +10,10 @@ This directory contains detailed test cases for each component based on requirem
 
 ## Components
 
+0. **[Optimizely CMS Hero Banner](./optimizely/optimizely-cms-hero-banner.test-cases.md)**
+   - Page authoring, publish, frontend validation, modify and republish; standalone block
+   - **Automated spec**: `tests/specs/optimizely/cmsHeroBanner.spec.ts` (TC-HB01, TC-HB02; TC-HB03 skipped)
+
 1. **[Hero Banner Component](./hero-banner.test-cases.md)** - **UPDATED**
    - Comprehensive functional validation (Primary/Secondary Text, Images, CTA)
    - WCAG 2.1 AA accessibility compliance testing

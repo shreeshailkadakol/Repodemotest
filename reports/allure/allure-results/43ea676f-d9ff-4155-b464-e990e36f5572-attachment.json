@@ -1,0 +1,14 @@
+{
+  "pageName": "QA-Auto Playwright Hero Banner Test Page",
+  "componentName": "QA-Auto Automation Hero Banner",
+  "heading": "Updated Welcome to Our Website MXX4ZP8A",
+  "description": "Updated: Explore our latest products and services MXX4ZP8A",
+  "ctaText": "Explore Now Today MXX4ZP8A",
+  "ctaUrl": "/products",
+  "imageFile": "logotype.png",
+  "requestedVariation": {
+    "name": "Image Right",
+    "supported": false,
+    "reason": "Jumbotron has no image-position / layout property"
+  }
+}
