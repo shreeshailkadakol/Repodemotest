@@ -1,0 +1,41 @@
+{
+  "type": "Jumbotron",
+  "target": "Large content area",
+  "name": "QA-Auto Automation Hero Banner MXX1OODU",
+  "frontendSelector": "div.block.jumbotronblock",
+  "fields": [
+    {
+      "label": "Button text",
+      "propertyName": "buttonText",
+      "kind": "text",
+      "value": "Explore Now",
+      "required": true
+    },
+    {
+      "label": "Button link",
+      "kind": "link",
+      "value": "/products",
+      "required": true
+    },
+    {
+      "label": "Large heading",
+      "propertyName": "heading",
+      "kind": "text",
+      "value": "Welcome to Our Website",
+      "afterCreate": true
+    },
+    {
+      "label": "Small heading",
+      "propertyName": "subHeading",
+      "kind": "textarea",
+      "value": "Explore our latest products and services",
+      "afterCreate": true
+    },
+    {
+      "label": "Image",
+      "kind": "image",
+      "value": "logotype.png",
+      "afterCreate": true
+    }
+  ]
+}

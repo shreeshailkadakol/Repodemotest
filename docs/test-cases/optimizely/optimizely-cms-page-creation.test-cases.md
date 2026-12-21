@@ -9,7 +9,7 @@
 **DOM report:** `docs/optimizely/dom-inspection-optimizely-cms-page.md`
 
 > These tests create and publish real content. Run against a QA/sandbox CMS only.
-> Created pages are retained in the CMS by default. Set `CMS_CLEANUP=delete` to move each test's own page to the CMS Trash afterwards.
+> Created pages are always retained in the CMS: cleanup is disabled and `CMS_CLEANUP` is ignored.
 
 ## Implemented
 

@@ -1,0 +1,9 @@
+{
+  "source": "sample-placeholder (NOT from Figma yet: run `npm run figma:sync` after filling data/figma/figma-mapping.json)",
+  "components": {
+    "jumbotron": { "Large heading": "Welcome to Our Website", "Small heading": "Explore our latest products and services", "Button text": "Explore Now" },
+    "teaser-text": { "Heading": "Discover Our Services", "Text": "Learn how our team can help your business grow" },
+    "editorial": { "Main body": "Our mission is to deliver reliable digital experiences" },
+    "button-link": { "ButtonText": "Get Started" }
+  }
+}

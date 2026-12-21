@@ -76,3 +76,9 @@ Use the following status indicators in traceability matrices:
 - Implemented: Test case has been automated
 - Blocked: Test case cannot be implemented (document reason)
 - Deprecated: Test case is no longer valid
+
+## Optimizely CMS authoring
+
+Page creation and login blueprints live in `optimizely/`. Content authoring is documented per workflow in `docs/optimizely/`:
+[asset authoring](../optimizely/asset-authoring.md), [shared components](../optimizely/shared-components.md), [component variations](../optimizely/component-variations.md)
+(tags `@CmsAssets`, `@CmsShared`, `@CmsVariations`, `@CmsE2E`).

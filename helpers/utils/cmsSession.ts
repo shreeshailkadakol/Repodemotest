@@ -1,6 +1,7 @@
 import { Page, Browser, BrowserContext, TestInfo } from '@playwright/test';
 import { OptimizelyLoginComponent } from '../../components/optimizely/optimizelyLoginComponent';
 import { CmsPageComponent } from '../../components/optimizely/cmsPageComponent';
+import { CleanupRegistry } from './cleanupRegistry';
 
 /** Logs in via OptimizelyLoginComponent (credentials from .env), opens the dashboard and the Edit view. */
 export async function openCmsEditView<T extends CmsPageComponent>(
@@ -27,7 +28,7 @@ export async function attachSpec(testInfo: TestInfo, name: string, spec: unknown
 }
 
 /**
- * afterEach helper: logs retained/deleted pages (deletion only with CMS_CLEANUP=delete) and attaches a
+ * afterEach helper: logs retained/deleted pages (deletion is disabled; everything is retained) and attaches a
  * screenshot on failure. Never throws, so it cannot mask the test's own failure.
  */
 export async function finishCmsTest(
@@ -41,7 +42,7 @@ export async function finishCmsTest(
       .catch(() => undefined);
   }
   if (!cms) return;
-  const { deleted, leftovers } = await cms.cleanupCreatedPages();
-  if (deleted.length) console.log(`CMS cleanup: moved to Trash -> ${deleted.join(', ')}`);
-  if (leftovers.length) console.log(`CMS page(s) RETAINED -> ${leftovers.join(', ')}`);
+  const { deleted, retained } = await CleanupRegistry.drain(cms);
+  if (deleted.length) console.log(`CMS cleanup: removed -> ${deleted.join(', ')}`);
+  if (retained.length) console.log(`CMS item(s) RETAINED -> ${retained.join(', ')}`);
 }

@@ -1,0 +1,9 @@
+{
+  "_comment": "Fill nodeId (Figma frame/component node id, e.g. 12:345) and the Figma TEXT layer name for each CMS field label. Requires FIGMA_TOKEN and FIGMA_FILE_ID in .env (see helpers/utils/figmaAPI.ts). Leave nodeId empty to keep using the snapshot.",
+  "components": {
+    "jumbotron": { "nodeId": "", "fields": { "Large heading": "Heading", "Small heading": "Description", "Button text": "CTA" } },
+    "teaser-text": { "nodeId": "", "fields": { "Heading": "Heading", "Text": "Text" } },
+    "editorial": { "nodeId": "", "fields": { "Main body": "Body" } },
+    "button-link": { "nodeId": "", "fields": { "ButtonText": "Label" } }
+  }
+}

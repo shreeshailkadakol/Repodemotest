@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 import { CmsSharedBlockComponent } from '../../../components/optimizely/cmsSharedBlockComponent';
-import { CmsPageSpec } from '../../../components/optimizely/cmsPageComponent';
+import { CmsPageSpec } from '../../../components/optimizely/cmsAuthoringComponent';
 import { CMS_COMPONENT_VARIATIONS, buildComponentSpec, runToken } from '../../../data/cmsComponentVariations';
 import { attachSpec, finishCmsTest, openCmsEditView } from '../../../helpers/utils/cmsSession';
 

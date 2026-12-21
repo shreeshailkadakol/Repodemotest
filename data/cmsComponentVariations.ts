@@ -1,4 +1,4 @@
-import { CmsComponentSpec, CmsFieldValue } from '../components/optimizely/cmsPageComponent';
+import { CmsComponentSpec, CmsFieldValue } from '../components/optimizely/cmsAuthoringComponent';
 
 /**
  * Data-driven catalogue of Optimizely CMS block types ("variations") the framework can author and validate.
@@ -44,14 +44,19 @@ export const CMS_COMPONENT_VARIATIONS: CmsComponentVariation[] = [
     verified: true,
   },
   {
-    // Live "Create Shared Block: Jumbotron" form: required Button text + Button link only (no Sub heading / Heading).
+    // Hero Banner. Live Jumbotron: required Button text + Button link on the create form; Image, Large heading and
+    // Small heading are optional and are set in the block editor after creation (afterCreate).
     id: 'jumbotron',
     type: 'Jumbotron',
     target: 'Large content area',
     fields: [
       { label: 'Button text', propertyName: 'buttonText', kind: 'text', value: 'QA Go {token}', required: true },
       { label: 'Button link', kind: 'link', value: 'https://example.com/qa-auto-{token}', required: true },
+      { label: 'Large heading', propertyName: 'heading', kind: 'text', value: 'QA Hero Heading {token}', afterCreate: true },
+      { label: 'Small heading', propertyName: 'subHeading', kind: 'textarea', value: 'QA hero description {token}', afterCreate: true },
+      { label: 'Image', kind: 'image', value: 'logotype.png', afterCreate: true },
     ],
+    frontendSelector: 'div.block.jumbotronblock',
     verified: true,
     tags: ['@Link'],
   },
@@ -97,13 +102,61 @@ export function runToken(): string {
 }
 
 /**
- * Requested "Promotional Banner" theme / layout variations. NONE exist in the current CMS: the block catalogue
- * (docs/optimizely/dom-inspection-optimizely-cms-page.md) has Button, Contact, Page List, Teaser, Editorial,
- * Jumbotron and Testblock only, and Teaser exposes just Heading / Text / Image. They are listed here so the E2E
- * reports them explicitly as unsupported. Flip `supported` only after a live DOM inspection finds a real property.
+ * Display options a content-area item can be shown as (live: item menu "Display As"). The published wrapper carries
+ * the option as a CSS class, e.g. `div.block.narrow.teaserblock`. This is the only per-instance variation the CMS
+ * offers: it changes the usage on one page, never the shared block.
  */
-export const BANNER_VARIATIONS: { id: string; label: string; supported: boolean; reason: string }[] = [
-  { id: 'light', label: 'Light Theme', supported: false, reason: 'No theme property on any block type' },
-  { id: 'dark', label: 'Dark Theme', supported: false, reason: 'No theme property on any block type' },
-  { id: 'image-left', label: 'Image Left', supported: false, reason: 'No image-position property on any block type' },
+export const DISPLAY_VARIATIONS: { option: 'Full' | 'Wide' | 'Half' | 'Narrow'; cssClass: string }[] = [
+  { option: 'Full', cssClass: 'full' },
+  { option: 'Wide', cssClass: 'wide' },
+  { option: 'Half', cssClass: 'half' },
+  { option: 'Narrow', cssClass: 'narrow' },
 ];
+
+/**
+ * Variations requested by name vs what the current CMS implements (verified against the live block catalogue:
+ * Button, Contact, Page List, Teaser, Editorial, Jumbotron, Testblock). `catalogueId` points at the supported
+ * block that covers the request; entries without one are reported as unsupported (never invented).
+ */
+export interface RequestedVariation {
+  family: 'Banner' | 'Card' | 'Text';
+  name: string;
+  /** CMS_COMPONENT_VARIATIONS id that implements it, if any. */
+  catalogueId?: string;
+  /** Why it is unsupported / how the mapping is meant. */
+  note: string;
+}
+
+export const REQUESTED_VARIATIONS: RequestedVariation[] = [
+  { family: 'Banner', name: 'Hero Banner', catalogueId: 'jumbotron', note: 'Jumbotron block: image, heading, description, CTA' },
+  { family: 'Banner', name: 'Text-Only Banner', note: 'No block type: Jumbotron has no text-only mode' },
+  { family: 'Banner', name: 'Promotional Banner', note: 'No block type or property' },
+  { family: 'Card', name: 'Horizontal Card', note: 'No layout property; Teaser only has display options Full/Wide/Half/Narrow' },
+  { family: 'Card', name: 'Vertical Card', note: 'No layout property; Teaser only has display options Full/Wide/Half/Narrow' },
+  { family: 'Card', name: 'Featured Card', note: 'No featured property on Teaser' },
+  { family: 'Text', name: 'Plain Text', note: 'Editorial is rich text only; no plain-text block' },
+  { family: 'Text', name: 'Rich Text', catalogueId: 'editorial', note: 'Editorial block (TinyMCE rich text)' },
+  { family: 'Text', name: 'Two-Column Text', note: 'No column property on Editorial' },
+];
+
+/**
+ * Hero Banner sample data (test data factory). Names are suffixed with a per-run token and prefixed "QA-Auto" so
+ * every run is unique and automation cleanup can recognise it. Field names follow the live Jumbotron block.
+ */
+export const HERO_BANNER_DATA = {
+  pageName: 'QA-Auto Playwright Hero Banner Test Page',
+  componentName: 'QA-Auto Automation Hero Banner',
+  heading: 'Welcome to Our Website',
+  description: 'Explore our latest products and services',
+  ctaText: 'Explore Now',
+  ctaUrl: '/products',
+  /** Existing asset in the CMS library (Media > For All Applications). */
+  imageFile: 'logotype.png',
+  /**
+   * Requested "Image Right" layout. The Jumbotron has no layout/position property (live editor: Image, Image
+   * description, Large heading, Small heading, Button text, Button link), so it cannot be configured.
+   */
+  requestedVariation: { name: 'Image Right', supported: false, reason: 'Jumbotron has no image-position / layout property' },
+};
+
+export type HeroBannerData = typeof HERO_BANNER_DATA;

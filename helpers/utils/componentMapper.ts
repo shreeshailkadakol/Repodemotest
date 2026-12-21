@@ -1,7 +1,6 @@
 import { Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
-import { getComponentByDataQa, isRegisteredComponent } from '../../config/component-registry';
 
 /**
  * Component Mapper Utility
@@ -113,8 +112,8 @@ export class ComponentMapper {
         return Array.from(componentSet);
       });
 
-      // Filter to only registered components (not sub-elements)
-      const registeredComponents = allDataQa.filter(dataQa => isRegisteredComponent(dataQa));
+      // The component registry was removed from the repo, so every data-qa/data-testid found is returned (no registry filtering).
+      const registeredComponents = allDataQa;
 
       console.log(`✅ Found ${allDataQa.length} total data-qa/data-testid attributes`);
       console.log(`✅ Filtered to ${registeredComponents.length} registered components`);

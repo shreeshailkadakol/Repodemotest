@@ -105,6 +105,7 @@ export default defineConfig({
     {
       name: 'webkit',
       use: {
+        ignoreHTTPSErrors: true, // local CMS sandbox uses a self-signed certificate
         ...devices['Desktop Safari'],
         viewport: { width: 1280, height: 720 },
         launchOptions: {
@@ -116,6 +117,7 @@ export default defineConfig({
     {
       name: 'Microsoft Edge',
       use: {
+        ignoreHTTPSErrors: true, // local CMS sandbox uses a self-signed certificate
         ...devices['Desktop Edge'],
         channel: 'msedge',
         viewport: { width: 1280, height: 720 },
@@ -128,6 +130,7 @@ export default defineConfig({
     {
       name: 'Mobile Chrome',
       use: {
+        ignoreHTTPSErrors: true, // local CMS sandbox uses a self-signed certificate
         ...devices['Pixel 5'],
         // Override with custom viewport if needed
         viewport: {
@@ -143,6 +146,7 @@ export default defineConfig({
     {
       name: 'Mobile Safari',
       use: {
+        ignoreHTTPSErrors: true, // local CMS sandbox uses a self-signed certificate
         ...devices['iPhone 12'],
         viewport: {
           width: 390,
@@ -157,6 +161,7 @@ export default defineConfig({
     {
       name: 'Tablet',
       use: {
+        ignoreHTTPSErrors: true, // local CMS sandbox uses a self-signed certificate
         ...devices['iPad Pro'],
         viewport: {
           width: 1024,
@@ -171,6 +176,7 @@ export default defineConfig({
     {
       name: 'Mobile Device',
       use: {
+        ignoreHTTPSErrors: true, // local CMS sandbox uses a self-signed certificate
         ...devices['iPhone 13'],
         hasTouch: true,
         isMobile: true,
@@ -184,6 +190,7 @@ export default defineConfig({
       name: 'Desktop Full HD',
       use: {
         browserName: 'chromium',
+        ignoreHTTPSErrors: true, // local CMS sandbox uses a self-signed certificate
         viewport: { width: 1920, height: 1080 },
         hasTouch: true, // Enable touch for accessibility testing
         launchOptions: {

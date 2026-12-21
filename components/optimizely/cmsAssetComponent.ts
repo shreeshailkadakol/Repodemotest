@@ -2,8 +2,7 @@ import { Page, Browser, BrowserContext, expect } from '@playwright/test';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { CmsAuthoringComponent } from './cmsAuthoringComponent';
-import { CmsComponentSpec } from './cmsPageComponent';
+import { CmsAuthoringComponent, CmsComponentSpec, CmsFieldValue } from './cmsAuthoringComponent';
 
 export interface PreparedAsset {
   /** Absolute path of the uniquely named copy that gets uploaded. */
@@ -50,30 +49,121 @@ export class CmsAssetComponent extends CmsAuthoringComponent {
     };
   }
 
+  /** Root folder of the media library (live: "For All Applications"). */
+  static readonly ROOT_FOLDER = 'For All Applications';
+
+  /** Folders created by this instance; removal code is inactive: cleanup is disabled, so folders are always retained. */
+  readonly createdFolders: string[] = [];
+
+  /** Tree row of a media folder: its title reads "<name>, Content Reference: <id> (Type: Content Folder)". */
+  private folderRow(name: string) {
+    return this.page.locator(`div.dijitTreeRow:visible[title^="${name},"]`).first();
+  }
+
+  /** An active Assets pane search replaces the folder tree with results; clear it to get the tree back. */
+  private async showFolderTree(): Promise<void> {
+    await this.openAssetsPane();
+    await this.page.getByRole('tab', { name: 'Media' }).click();
+    const box = this.page.locator('.epi-hierarchicalList .epi-gadgetInnerToolbar input.dijitInputInner:visible').first();
+    if ((await box.inputValue()) !== '') {
+      await box.fill('');
+      await box.press('Enter');
+    }
+  }
+
+  private async openFolderMenu(name: string, item: string): Promise<void> {
+    await this.showFolderTree();
+    const row = this.folderRow(name);
+    await expect(row, `media folder "${name}"`).toBeVisible({ timeout: 30000 });
+    await row.hover();
+    await row.locator('span.epi-iconContextMenu').first().dispatchEvent('click');
+    await this.page.locator('.dijitMenuItem:visible', { hasText: item }).first().click();
+  }
+
+  // ---------- Folders ----------
+
+  /** Creates a media folder (live: folder menu "New Folder" adds an inline-editable tree node). */
+  async createFolder(name: string, parent = CmsAssetComponent.ROOT_FOLDER): Promise<void> {
+    await this.openAssetsPane();
+    await this.page.getByRole('tab', { name: 'Media' }).click();
+    await this.openFolderMenu(parent, 'New Folder');
+    const input = this.page.locator('.dijitTreeNode input.dijitInputInner:visible').first();
+    await expect(input, 'inline folder name input').toBeVisible({ timeout: 15000 });
+    await input.fill(name);
+    await input.press('Enter');
+    this.createdFolders.push(name);
+    await this.verifyFolderExists(name);
+  }
+
+  async verifyFolderExists(name: string): Promise<void> {
+    await expect(this.folderRow(name), `folder "${name}" in the media tree`).toBeVisible({ timeout: 30000 });
+  }
+
+  /** Moves ONE automation-created folder to the Trash. Refuses names not starting "QA-Auto". */
+  async deleteFolder(name: string): Promise<void> {
+    if (!CmsAuthoringComponent.DELETABLE_PREFIX.test(name)) {
+      throw new Error(`Refusing to delete folder "${name}": only "QA-Auto*" folders may be removed by automation.`);
+    }
+    await this.openAssetsPane();
+    await this.page.getByRole('tab', { name: 'Media' }).click();
+    await this.openFolderMenu(name, 'Move to Trash');
+    const dialog = this.page.locator('div[role="dialog"]:visible');
+    await expect(dialog).toContainText(name);
+    await dialog.locator('span[role="button"]:has-text("Move to Trash")').click();
+    await expect(this.folderRow(name), `folder "${name}" should be gone`).toHaveCount(0, { timeout: 30000 });
+  }
+
+  /** Assets pane search lists the file inside the given folder (select the folder, the grid shows its files). */
+  async verifyAssetInFolder(fileName: string, folder: string): Promise<void> {
+    await this.showFolderTree();
+    await this.folderRow(folder).click();
+    await expect(
+      this.page.locator(`div.dgrid-row:visible:has(.dojoxEllipsis[title^="${fileName}"])`),
+      `"${fileName}" in folder "${folder}"`
+    ).toBeVisible({ timeout: 30000 });
+  }
+
   // ---------- Upload ----------
 
-  async uploadAsset(asset: PreparedAsset): Promise<void> {
-    await this.openAssetsPane();
+  async uploadAsset(asset: PreparedAsset, folder = CmsAssetComponent.ROOT_FOLDER): Promise<void> {
+    const status = await this.attemptUpload(asset, folder);
+    expect(status, `upload status of "${asset.fileName}"`).toContain('Uploaded');
+    this.createdAssetItems.push(asset.fileName);
+    await this.verifyAssetListed(asset.fileName);
+  }
 
-    // Verified live: Media tab -> select a folder -> "Upload files by dropping them here or click to browse".
-    await this.page.getByRole('tab', { name: 'Media' }).click();
-    await this.page.locator('.dijitTreeRow:visible', { hasText: 'For All Applications' }).first().click();
-    // The pane toolbar button (title "Upload files") creates a file input on click; no chooser event is raised.
+  /**
+   * Uploads without asserting the outcome and returns the status text the "Upload Files" dialog shows for the file
+   * ("Uploaded" or "Failed"). Verified live: Media tab -> select a folder -> "Upload files" toolbar button creates a
+   * file input; the dialog row shows name, size and status and the dialog must be closed afterwards.
+   */
+  async attemptUpload(asset: PreparedAsset, folder = CmsAssetComponent.ROOT_FOLDER): Promise<string> {
+    await this.showFolderTree();
+    await this.folderRow(folder).click();
     const uploadButton = this.page.locator('span.dijitButtonContents[title="Upload files"]');
     await expect(uploadButton, 'Upload files button should appear once a media folder is selected').toBeVisible({ timeout: 15000 });
     await uploadButton.click();
     const input = this.page.locator('input[type="file"]');
     await expect(input, 'Upload should expose a file input').toHaveCount(1, { timeout: 15000 });
     await input.setInputFiles(asset.filePath);
-    // Verified live: an "Upload Files" dialog lists the file with Status "Uploaded"; it must be closed afterwards.
     const dialog = this.page.locator('div[role="dialog"]:visible', { hasText: 'Upload Files' });
-    await expect(dialog.locator('div[role="row"]', { hasText: asset.fileName }), 'upload status').toContainText('Uploaded', {
-      timeout: 60000,
-    });
+    const row = dialog.locator('div[role="row"]', { hasText: asset.fileName });
+    await expect(row, 'upload finishes with a status').toContainText(/Uploaded|Failed/, { timeout: 90000 });
+    const status = ((await row.textContent()) ?? '').replace(/\s+/g, ' ').trim();
     await dialog.getByText('Close', { exact: true }).click();
     await expect(dialog).toHaveCount(0);
-    this.createdAssetItems.push(asset.fileName);
-    await this.verifyAssetListed(asset.fileName);
+    return status;
+  }
+
+  /** The Assets pane search finds no file with this name (used after a rejected upload). */
+  async verifyAssetNotListed(fileName: string): Promise<void> {
+    await this.openAssetsPane();
+    await this.page.getByRole('tab', { name: 'Media' }).click();
+    // searchAssets() waits for a hit; here the expected result is none, so search directly and assert zero rows.
+    const box = this.page.locator('.epi-hierarchicalList .epi-gadgetInnerToolbar input.dijitInputInner:visible').first();
+    await box.fill(fileName);
+    await box.press('Enter');
+    await expect(this.page.locator(`div.dgrid-row:visible:has(.dojoxEllipsis[title^="${fileName}"])`)).toHaveCount(0, { timeout: 15000 });
   }
 
   // ---------- CMS validation ----------
@@ -113,6 +203,36 @@ export class CmsAssetComponent extends CmsAuthoringComponent {
     await this.verifyComponentInEditorPreview(component);
   }
 
+  // ---------- Associate / replace ----------
+
+  /**
+   * Associates an existing library asset with the page being edited through a page-level image property
+   * (live: Standard Page "Teaser image"). Selecting uses the same picker as blocks.
+   */
+  async assignAssetToPage(field: CmsFieldValue): Promise<void> {
+    await this.setField({ ...field, kind: 'image' });
+  }
+
+  /** Reads the thumbnail card back: the selected asset's file name is shown in the image property. */
+  async verifyAssetAssigned(fileName: string): Promise<void> {
+    await expect(
+      this.page.locator(`div:visible:has(img):has-text("${fileName}")`).last(),
+      `image property should show "${fileName}"`
+    ).toBeVisible({ timeout: 30000 });
+  }
+
+  /**
+   * Removes an automation-created asset (moves it to the Trash). Replacing a file is upload new -> re-point the
+   * reference (CmsAuthoringComponent.replaceImage) -> publish -> removeAsset(old): the CMS offers no in-place
+   * "replace file" action for media items (verified live).
+   */
+  async removeAsset(fileName: string): Promise<void> {
+    await this.openEditView(); // the caller may be on the published site
+    await this.deleteAssetItem(fileName);
+    const i = this.createdAssetItems.indexOf(fileName);
+    if (i >= 0) this.createdAssetItems.splice(i, 1);
+  }
+
   // ---------- Frontend validation ----------
 
   /**
@@ -134,5 +254,24 @@ export class CmsAssetComponent extends CmsAuthoringComponent {
     expect(response.status(), `GET ${src}`).toBe(200);
     expect(response.headers()['content-type'] ?? '').toContain(asset.mimeType);
     expect((await response.body()).length, 'served file size equals uploaded file size').toBe(asset.sizeBytes);
+  }
+
+  /** Folders go last: they must be empty (assets and blocks are removed first by the base cleanup). */
+  async cleanupCreatedPages(): Promise<{ deleted: string[]; leftovers: string[] }> {
+    const result = await super.cleanupCreatedPages();
+    for (const name of [...this.createdFolders].reverse()) {
+      if (!CmsAssetComponent.cleanupEnabled) {
+        result.leftovers.push(name);
+        continue;
+      }
+      try {
+        await this.deleteFolder(name);
+        result.deleted.push(name);
+      } catch (error) {
+        console.warn(`Cleanup failed for folder "${name}": ${(error as Error).message.split('\n')[0]}`);
+        result.leftovers.push(name);
+      }
+    }
+    return result;
   }
 }

@@ -1,6 +1,6 @@
 import { Page, Browser, BrowserContext, expect } from '@playwright/test';
 import { CmsAuthoringComponent } from './cmsAuthoringComponent';
-import { CmsComponentSpec, CmsFieldValue } from './cmsPageComponent';
+import { CmsComponentSpec, CmsFieldValue } from './cmsAuthoringComponent';
 
 /**
  * Shared components: create a block once, reuse it on many pages, edit it once and verify the change
@@ -22,9 +22,26 @@ export class CmsSharedBlockComponent extends CmsAuthoringComponent {
     await (await this.waitSmart(this.createContentButton())).click();
     await (await this.waitSmart(this.menuItem('Create Shared Block'))).click();
     await this.chooseBlockFolderIfAsked();
-    await this.fillSharedBlockForm(spec);
+    // The create form shows required properties only; optional ones are set in the block editor afterwards.
+    const onForm = spec.fields.filter((f) => !f.afterCreate);
+    const afterCreate = spec.fields.filter((f) => f.afterCreate);
+    await this.fillSharedBlockForm({ ...spec, fields: onForm });
     this.createdAssetItems.push(spec.name);
+    if (afterCreate.length) await this.configureOpenBlock(spec.name, afterCreate);
     await this.publishIfPending();
+  }
+
+  /** Sets optional properties in the open block editor and reads each back. */
+  async configureOpenBlock(blockName: string, fields: CmsFieldValue[]): Promise<void> {
+    await this.waitSmart({
+      css: `.content-info-name span.title[title="${blockName}"]`,
+      xpath: `//span[contains(@class,"title")][@title="${blockName}"]`,
+      description: `editor header for block "${blockName}"`,
+    });
+    for (const field of fields) {
+      await this.setField(field);
+      await this.verifyFieldSaved(field);
+    }
   }
 
   /** Verified live: outside a block context the CMS first shows a "Select Folder" dialog; pick the root folder. */
@@ -92,21 +109,52 @@ export class CmsSharedBlockComponent extends CmsAuthoringComponent {
     });
   }
 
+  /** The docked Assets pane overlays the Publish button at 1920px; close it before publishing. */
+  private async closeAssetsPane(): Promise<void> {
+    if (!(await this.isVisibleSmart({ ...this.assetsSearchBox(), timeout: 1000 }))) return;
+    // The toggle itself sits under the dock, so pointer clicks are intercepted: activate it by keyboard.
+    const toggle = this.page.locator('span[role="button"][title="Toggle assets pane"]');
+    await toggle.focus();
+    await this.page.keyboard.press('Enter');
+    await expect
+      .poll(async () => this.isVisibleSmart({ ...this.assetsSearchBox(), timeout: 500 }), { timeout: 10000, message: 'Assets pane should close' })
+      .toBe(false);
+  }
+
+  /** Re-points the block's image to another library asset, publishes; every page using the block picks it up. */
+  async replaceBlockImage(blockName: string, oldFileName: string, newFileName: string): Promise<void> {
+    await this.openEditView(); // the caller may be on the published site
+    await this.openSharedBlock(blockName);
+    await this.replaceImage(oldFileName, newFileName);
+    await this.closeAssetsPane();
+    await this.publish();
+    await this.verifyPublishedInCms();
+  }
+
   /** Changes one property of a shared block and publishes it; every page using the block picks it up. */
   async updateSharedBlock(blockName: string, field: CmsFieldValue): Promise<void> {
     await this.openSharedBlock(blockName);
     await this.setField(field);
     await this.verifyFieldSaved(field);
-    // The docked Assets pane overlays the Publish button at 1920px; close it first.
-    if (await this.isVisibleSmart({ ...this.assetsSearchBox(), timeout: 1000 })) {
-      // The toggle itself sits under the dock, so pointer clicks are intercepted: activate it by keyboard.
-      const toggle = this.page.locator('span[role="button"][title="Toggle assets pane"]');
-      await toggle.focus();
-      await this.page.keyboard.press('Enter');
-      await expect
-        .poll(async () => this.isVisibleSmart({ ...this.assetsSearchBox(), timeout: 500 }), { timeout: 10000, message: 'Assets pane should close' })
-        .toBe(false);
+    await this.closeAssetsPane();
+    await this.publish();
+    await this.verifyPublishedInCms();
+  }
+
+  /** Opens an existing shared block and checks that each (non-image) field holds the expected saved value. */
+  async verifyBlockFields(blockName: string, fields: CmsFieldValue[]): Promise<void> {
+    await this.openSharedBlock(blockName);
+    for (const f of fields) await this.verifyFieldSaved(f);
+  }
+
+  /** Changes several properties of an existing shared block, reads each back, and publishes. */
+  async modifySharedBlock(blockName: string, fields: CmsFieldValue[]): Promise<void> {
+    await this.openSharedBlock(blockName);
+    for (const f of fields) {
+      await this.setField(f);
+      await this.verifyFieldSaved(f);
     }
+    await this.closeAssetsPane();
     await this.publish();
     await this.verifyPublishedInCms();
   }
@@ -125,7 +173,7 @@ export class CmsSharedBlockComponent extends CmsAuthoringComponent {
         .poll(
           async () => {
             await this.page.reload({ waitUntil: 'domcontentloaded' });
-            return (await this.page.locator('body').innerText()).includes(expected);
+            return ((await this.page.locator('body').textContent()) ?? '').includes(expected); // textContent: CSS text-transform changes innerText
           },
           { timeout: 60000, message: `Page "${name}" should show updated shared content "${expected}"` }
         )
