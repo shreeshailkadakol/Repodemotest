@@ -1,4 +1,9 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+<<<<<<< HEAD
 "","39207","TC-HB02: create and publish a standalone Hero Banner block, validate the saved fields @Functional @Block","chromium","2026-12-21","passed","2026-12-21","Optimizely CMS Hero Banner authoring @CmsHeroBanner","optimizely\cmsHeroBanner.spec.ts","",""
 "","0","TC-HB03: Hero Banner variation ""Image Right"" @Variation","chromium","2026-12-21","skipped","2026-12-21","Optimizely CMS Hero Banner authoring @CmsHeroBanner","optimizely\cmsHeroBanner.spec.ts","",""
 "","61428","TC-HB01: create page, author Hero Banner, publish, validate, modify, republish, validate the update @Functional @Modify","chromium","2026-12-21","passed","2026-12-21","Optimizely CMS Hero Banner authoring @CmsHeroBanner","optimizely\cmsHeroBanner.spec.ts","",""
+=======
+"","44466","TC-CP02: create Standard Page with Text (Editorial) and Teaser (logo + text) blocks, publish and validate @Functional","chromium","2026-12-02","passed","2026-12-02","Optimizely CMS page creation @CmsPage","optimizely\cmsPageComponent.spec.ts","",""
+"","29536","TC-CP01: create Standard Page, add text block, publish and validate @Functional","chromium","2026-12-02","passed","2026-12-02","Optimizely CMS page creation @CmsPage","optimizely\cmsPageComponent.spec.ts","",""
+>>>>>>> e3ce4365e69b6929e64399c9648393fd9d73d72b

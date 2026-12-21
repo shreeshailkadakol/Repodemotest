@@ -1,16 +1,16 @@
 name: Daily Pipeline
 
-# Runs the Smoke + Sanity subset of the public (SauceDemo) Playwright suite every day,
-# builds an execution report and emails it. NOTE: schedules only fire from the default branch.
+# Runs the Smoke + Sanity + @CmsPage subset of the Optimizely
+# CMS page creation tests (@CmsPage, QA CMS) every day, builds an execution report and emails it. NOTE: schedules only fire from the default branch.
 on:
   schedule:
     - cron: '30 3 * * *' # every day 03:30 UTC (09:00 IST)
   workflow_dispatch:
     inputs:
       grep:
-        description: 'Playwright --grep expression (default: smoke + sanity tests)'
+        description: 'Playwright --grep expression (default: smoke + sanity + CMS page tests)'
         required: false
-        default: '@Smoke|@Sanity'
+        default: '@Smoke|@Sanity|@CmsPage'
 
 permissions:
   contents: read
@@ -22,13 +22,19 @@ concurrency:
 jobs:
   daily:
     name: Daily test run and report
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # pinned: ubuntu-latest is 26.04, which this Playwright version does not support
     timeout-minutes: 60
     env:
       CI: 'true'
       TEST_ENV: qa
       PIPELINE_NAME: Daily
       MAIL_TO: shreeshail.kadakol@valtech.com
+      # CMS page tests create and publish real content in the QA CMS; trash the pages afterwards
+      CMS_CLEANUP: delete
+      OPTIMIZELY_CMS_USERNAME: ${{ secrets.OPTIMIZELY_CMS_USERNAME }}
+      OPTIMIZELY_CMS_PASSWORD: ${{ secrets.OPTIMIZELY_CMS_PASSWORD }}
+      CMS_BASE_URL: ${{ vars.CMS_BASE_URL }} # CMS must be reachable from the runner (not localhost)
+      SMTP_CONFIGURED: ${{ secrets.SMTP_SERVER != '' && secrets.SMTP_PORT != '' && secrets.SMTP_USERNAME != '' && secrets.SMTP_PASSWORD != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,18 +58,21 @@ jobs:
           key: daily-history-${{ github.run_id }}
           restore-keys: daily-history-
 
+      - name: Clear stale Allure results
+        run: rm -rf reports/allure/allure-results reports/allure/allure-report
+
       - name: Run Playwright tests
         id: tests
         continue-on-error: true # report + email must still run when tests fail
         run: >
-          npx playwright test tests/specs/saucedemo
+          npx playwright test tests/specs/optimizely/cmsPageComponent.spec.ts
           --project=chromium
-          --grep "${{ github.event.inputs.grep || '@Smoke|@Sanity' }}"
+          --grep "${{ github.event.inputs.grep || '@Smoke|@Sanity|@CmsPage' }}"
 
       - name: Generate Allure HTML report
         if: always()
         continue-on-error: true
-        run: npx allure generate reports/allure/allure-results --clean -o reports/allure/allure-report
+        run: npx allure generate reports/allure/allure-results --clean --single-file -o reports/allure/allure-report
 
       - name: Build execution summary
         id: summary
@@ -114,9 +123,16 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: node scripts/ci/summarize-results.js
 
+<<<<<<< HEAD
         
+=======
+      - name: Email skipped (SMTP not configured)
+        if: always() && env.SMTP_CONFIGURED != 'true'
+        run: echo "::warning::Email report skipped - set the SMTP_SERVER, SMTP_PORT, SMTP_USERNAME and SMTP_PASSWORD (and optionally MAIL_FROM) repository secrets. Report is in the uploaded artifact."
+
+>>>>>>> e3ce4365e69b6929e64399c9648393fd9d73d72b
       - name: Send email report
-        if: always()
+        if: always() && env.SMTP_CONFIGURED == 'true'
         uses: dawidd6/action-send-mail@v6
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
@@ -124,7 +140,7 @@ jobs:
           secure: ${{ secrets.SMTP_PORT == '465' }}
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
-          from: ${{ secrets.MAIL_FROM }}
+          from: ${{ secrets.MAIL_FROM || secrets.SMTP_USERNAME }}
           to: ${{ env.MAIL_TO }}
           subject: ${{ steps.summary.outputs.subject }}
           html_body: file://reports/summary/email_body.html

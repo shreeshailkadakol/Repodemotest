@@ -1,38 +1,16 @@
+// Optimizely CMS origin. Defaults to the local site; CI sets CMS_BASE_URL to a CMS reachable from the runner.
+const cmsBase = (process.env.CMS_BASE_URL ?? 'https://localhost:5000').replace(/\/$/, '');
+
 export const componentURL = {
-  LoginComponent: {
-    testData: {
-      url: 'https://www.saucedemo.com/',
-    },
-  },
   OptimizelyLoginComponent: {
     testData: {
-      url: 'https://localhost:5000/optimizely/cms',
+      url: `${cmsBase}/optimizely/cms`,
     },
   },
   CmsPageComponent: {
     testData: {
-      url: 'https://localhost:5000/Optimizely/CMS/dashboard',
-      publishedBase: 'https://localhost:5000/en/',
-    },
-  },
-  RegisterComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/account/register',
-    },
-  },
-  AddToCartComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/collections/all',
-    },
-  },
-  CartCheckoutComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/collections/all',
-    },
-  },
-  PaymentComponent: {
-    testData: {
-      url: 'https://sauce-demo.myshopify.com/collections/all',
+      url: `${cmsBase}/Optimizely/CMS/dashboard`,
+      publishedBase: `${cmsBase}/en/`,
     },
   },
   LinkDisclaimerComponent: {

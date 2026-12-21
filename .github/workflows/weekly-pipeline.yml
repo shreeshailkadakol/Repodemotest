@@ -1,7 +1,7 @@
 name: Weekly Pipeline
 
-# Runs the complete regression suite of the public (SauceDemo) Playwright specs once a week,
-# builds a detailed report with execution trend and emails it. NOTE: schedules only fire from the default branch.
+# Runs the complete regression of the Optimizely
+# CMS page creation specs (QA CMS) once a week, builds a detailed report with execution trend and emails it. NOTE: schedules only fire from the default branch.
 on:
   schedule:
     - cron: '0 1 * * 1' # every Monday 01:00 UTC (06:30 IST)
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   weekly:
     name: Weekly regression run and report
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # pinned: ubuntu-latest is 26.04, which this Playwright version does not support
     timeout-minutes: 240
     env:
       CI: 'true'
@@ -32,6 +32,12 @@ jobs:
       PIPELINE_NAME: Weekly
       TREND_POINTS: '12'
       MAIL_TO: shreeshail.kadakol@valtech.com
+      # CMS page tests create and publish real content in the QA CMS; trash the pages afterwards
+      CMS_CLEANUP: delete
+      OPTIMIZELY_CMS_USERNAME: ${{ secrets.OPTIMIZELY_CMS_USERNAME }}
+      OPTIMIZELY_CMS_PASSWORD: ${{ secrets.OPTIMIZELY_CMS_PASSWORD }}
+      CMS_BASE_URL: ${{ vars.CMS_BASE_URL }} # CMS must be reachable from the runner (not localhost)
+      SMTP_CONFIGURED: ${{ secrets.SMTP_SERVER != '' && secrets.SMTP_PORT != '' && secrets.SMTP_USERNAME != '' && secrets.SMTP_PASSWORD != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,17 +61,20 @@ jobs:
           key: weekly-history-${{ github.run_id }}
           restore-keys: weekly-history-
 
+      - name: Clear stale Allure results
+        run: rm -rf reports/allure/allure-results reports/allure/allure-report
+
       - name: Run Playwright tests
         id: tests
         continue-on-error: true # report + email must still run when tests fail
         run: >
-          npx playwright test tests/specs/saucedemo
+          npx playwright test tests/specs/optimizely/cmsPageComponent.spec.ts
           --project=${{ github.event.inputs.project || 'chromium' }}
 
       - name: Generate Allure HTML report
         if: always()
         continue-on-error: true
-        run: npx allure generate reports/allure/allure-results --clean -o reports/allure/allure-report
+        run: npx allure generate reports/allure/allure-results --clean --single-file -o reports/allure/allure-report
 
       - name: Build execution summary
         id: summary
@@ -116,8 +125,12 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: node scripts/ci/summarize-results.js
 
+      - name: Email skipped (SMTP not configured)
+        if: always() && env.SMTP_CONFIGURED != 'true'
+        run: echo "::warning::Email report skipped - set the SMTP_SERVER, SMTP_PORT, SMTP_USERNAME and SMTP_PASSWORD (and optionally MAIL_FROM) repository secrets. Report is in the uploaded artifact."
+
       - name: Send email report
-        if: always()
+        if: always() && env.SMTP_CONFIGURED == 'true'
         uses: dawidd6/action-send-mail@v6
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
@@ -125,7 +138,7 @@ jobs:
           secure: ${{ secrets.SMTP_PORT == '465' }}
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
-          from: ${{ secrets.MAIL_FROM }}
+          from: ${{ secrets.MAIL_FROM || secrets.SMTP_USERNAME }}
           to: ${{ env.MAIL_TO }}
           subject: ${{ steps.summary.outputs.subject }}
           html_body: file://reports/summary/email_body.html

@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-11-30T05:48:29.157Z",
+    "runId": "local",
+    "status": "Success",
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 15,
+    "durationSec": 118
+  }
+]
